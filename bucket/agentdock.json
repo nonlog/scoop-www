@@ -1,5 +1,5 @@
 {
-    "version": "1.1.1",
+    "version": "1.2.0",
     "description": "Windows AgentDock with Scoop-managed binaries and a persistent Scoop runtime directory.",
     "homepage": "https://github.com/uvwt/agentdock",
     "icon": "https://raw.githubusercontent.com/nonlog/scoop-www/master/icons/agentdock.ico",
@@ -7,8 +7,8 @@
     "depends": "innounp",
     "architecture": {
         "64bit": {
-            "url": "https://github.com/uvwt/agentdock/releases/download/v1.1.1/AgentDockSetup-amd64.exe",
-            "hash": "d827881daf824faf5c47279b92a29e2e0deac64f9e75515f2c749d5fc140b4cd"
+            "url": "https://github.com/uvwt/agentdock/releases/download/v1.2.0/AgentDockSetup-amd64.exe",
+            "hash": "7e59744e3d2107d3a79650f24df89c6e18829777b45425ab573ea9454a06dd96"
         }
     },
     "shortcuts": [
