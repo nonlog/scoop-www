@@ -1,13 +1,13 @@
 {
-    "version": "1.36.0",
+    "version": "1.36.2",
     "description": "Foobar2000-style native music player for large local libraries, built with Rust and GPUI.",
     "homepage": "https://github.com/zealsprince/rox",
     "icon": "https://raw.githubusercontent.com/nonlog/scoop-www/master/icons/rox.ico",
     "license": "AGPL-3.0",
     "architecture": {
         "64bit": {
-            "url": "https://github.com/zealsprince/rox/releases/download/v1.36.0/rox-v1.36.0-windows-x86_64.zip",
-            "hash": "63a8a337304af13ea166e5e39a2111f4a1993c0e47a636a245e850ff2e501ef2"
+            "url": "https://github.com/zealsprince/rox/releases/download/v1.36.2/rox-v1.36.2-windows-x86_64.zip",
+            "hash": "f9c7f8f26af1b28b7a4e99ef337ed612a6963be5fa617d77d1de05473e95b089"
         }
     },
     "bin": [
