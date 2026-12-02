@@ -1,13 +1,13 @@
 {
-    "version": "0.3.168",
+    "version": "0.3.171",
     "description": "Calm desktop workspace for coding agents.",
     "homepage": "https://github.com/aicodeking/pandacode",
     "icon": "https://raw.githubusercontent.com/nonlog/scoop-www/master/icons/pandacode.ico",
     "license": "Unknown",
     "architecture": {
         "64bit": {
-            "url": "https://github.com/aicodeking/pandacode/releases/download/v0.3.168/PandaCode-Windows-x64-setup.exe#/dl.7z",
-            "hash": "f89a5e05bb164c32bd1daa42e0f897ab1cafac5775f796c4daa1503d9a25ed4e"
+            "url": "https://github.com/aicodeking/pandacode/releases/download/v0.3.171/PandaCode-Windows-x64-setup.exe#/dl.7z",
+            "hash": "ed16f770ff344e68606511131de37374dbe918d976785cece9f8fc78f6264311"
         }
     },
     "pre_install": [
