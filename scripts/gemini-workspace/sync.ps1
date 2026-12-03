@@ -25,7 +25,7 @@ function Get-TaskInfo {
 
 function Get-GeminiWorkspaceProcesses {
     return @(Get-CimInstance Win32_Process -ErrorAction SilentlyContinue | Where-Object {
-        ($_.Name -eq 'node.exe' -and $_.CommandLine -match 'gemini-workspace' -and $_.CommandLine -match 'dist[/\\]cli\.js\s+serve') -or
+        ($_.Name -eq 'node.exe' -and $_.CommandLine -match 'silence-sqlite-warning\.js' -and $_.CommandLine -match 'dist[/\\]cli\.js\s+serve') -or
         ($_.Name -eq 'wscript.exe' -and $_.CommandLine -match 'gemini-workspace' -and $_.CommandLine -match 'start-hidden\.vbs')
     })
 }
