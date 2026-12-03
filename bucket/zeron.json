@@ -1,13 +1,13 @@
 {
-    "version": "0.3.23",
+    "version": "0.3.24",
     "description": "A local control plane for coding agents, with optional multi-device sync.",
     "homepage": "https://github.com/zeronsh/zeron",
     "icon": "https://raw.githubusercontent.com/nonlog/scoop-www/master/icons/zeron.ico",
     "license": "MIT",
     "architecture": {
         "64bit": {
-            "url": "https://github.com/zeronsh/zeron/releases/download/v0.3.23/zeron-0.3.23-windows-x86_64.zip",
-            "hash": "615d4c811bea620ce3e41bf7292c37e9bbb43a114cb250740cef8e934b738135"
+            "url": "https://github.com/zeronsh/zeron/releases/download/v0.3.24/zeron-0.3.24-windows-x86_64.zip",
+            "hash": "5c4ab43189ec6f93a3966ce8d1316110034fd4ca1ef5df6e0b92093f31cabe57"
         }
     },
     "bin": "zeron.exe",
