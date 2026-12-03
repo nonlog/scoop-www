@@ -1,0 +1,36 @@
+{
+    "version": "2026.12.03.0856",
+    "description": "Give Google Gemini Web native Antigravity-style local coding tools over MCP (Windows patched prebuilt release).",
+    "homepage": "https://github.com/nonlog/gemini-workspace",
+    "license": "MIT",
+    "depends": "nodejs-lts",
+    "architecture": {
+        "64bit": {
+            "url": "https://github.com/nonlog/gemini-workspace/releases/download/v2026.12.03.0856/gemini-workspace-win-x64.zip",
+            "hash": "7533e3c05487cd42fc5b6d9b3dfebeb9811079a09b50eacdc51f97dbffa0d6cd"
+        }
+    },
+    "bin": "gemini-workspace.cmd",
+    "pre_install": "& \"$bucketsdir\\$bucket\\scripts\\gemini-workspace\\sync.ps1\" -Phase pre -PackageDir \"$dir\"",
+    "post_install": "& \"$bucketsdir\\$bucket\\scripts\\gemini-workspace\\sync.ps1\" -Phase post -PackageDir \"$original_dir\"",
+    "pre_uninstall": "& \"$bucketsdir\\$bucket\\scripts\\gemini-workspace\\sync.ps1\" -Phase uninstall -PackageDir \"$dir\"",
+    "notes": [
+        "配置与日志位于 %USERPROFILE%\\.gemini-workspace，SQLite 状态位于 %USERPROFILE%\\.local\\share\\gemini-workspace，升级完全无损。",
+        "安装/升级会自动停止旧服务、执行 doctor 自检、更新计划任务 \\GeminiWorkspace 路径并重新拉起后台服务。",
+        "上游自动同步与 Windows 补丁构建由 https://github.com/nonlog/gemini-workspace 的 GitHub Actions 维护。"
+    ],
+    "checkver": {
+        "url": "https://github.com/nonlog/gemini-workspace/releases/latest",
+        "regex": "/releases/tag/v([\\d.]+)"
+    },
+    "autoupdate": {
+        "architecture": {
+            "64bit": {
+                "url": "https://github.com/nonlog/gemini-workspace/releases/download/v$version/gemini-workspace-win-x64.zip",
+                "hash": {
+                    "url": "$baseurl/SHA256SUMS.txt"
+                }
+            }
+        }
+    }
+}
