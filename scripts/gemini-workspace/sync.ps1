@@ -10,8 +10,18 @@ param(
 
 $ErrorActionPreference = 'Stop'
 $PackageDir = [IO.Path]::GetFullPath($PackageDir)
-$taskName = 'GeminiWorkspace'
+$taskName = '\GeminiWorkspace'
 $statePath = Join-Path ([IO.Path]::GetTempPath()) 'gemini-workspace-scoop-state.json'
+
+function Get-TaskInfo {
+    $out = & schtasks.exe /query /tn $taskName /fo LIST 2>$null
+    if ($LASTEXITCODE -ne 0) {
+        return @{ exists = $false; running = $false }
+    }
+    $text = ($out -join "`n")
+    $running = $text -match '(?im)^Status:\s*Running\b' -or $text -match '(?m)^状态:\s*正在运行'
+    return @{ exists = $true; running = $running }
+}
 
 function Get-GeminiWorkspaceProcesses {
     return @(Get-CimInstance Win32_Process -ErrorAction SilentlyContinue | Where-Object {
@@ -21,9 +31,9 @@ function Get-GeminiWorkspaceProcesses {
 }
 
 function Stop-GeminiWorkspaceService {
-    $task = Get-ScheduledTask -TaskName $taskName -TaskPath '\' -ErrorAction SilentlyContinue
-    if ($task -and $task.State -eq 'Running') {
-        & schtasks.exe /end /tn "\$taskName" 2>$null | Out-Null
+    $info = Get-TaskInfo
+    if ($info.exists -and $info.running) {
+        & schtasks.exe /end /tn $taskName 2>$null | Out-Null
         Start-Sleep -Milliseconds 1200
     }
 
@@ -50,9 +60,47 @@ function Resolve-NodeExe {
     throw 'node.exe not found. Ensure nodejs-lts is installed.'
 }
 
+function Update-TaskTarget {
+    param([string] $TargetDir, [string] $VbsPath)
+
+    $rawXml = (& schtasks.exe /query /tn $taskName /xml 2>$null) -join "`r`n"
+    if ($LASTEXITCODE -ne 0 -or [string]::IsNullOrWhiteSpace($rawXml)) {
+        return $false
+    }
+
+    [xml]$doc = $rawXml
+    $ns = New-Object System.Xml.XmlNamespaceManager($doc.NameTable)
+    $ns.AddNamespace('t', 'http://schemas.microsoft.com/windows/2004/02/mit/task')
+    $exec = $doc.SelectSingleNode('//t:Actions/t:Exec', $ns)
+    if ($null -eq $exec) { return $false }
+
+    $desiredArgs = "//B //Nologo `"$VbsPath`""
+    if ($exec.Command -eq 'C:\Windows\System32\wscript.exe' -and
+        $exec.Arguments -eq $desiredArgs -and
+        $exec.WorkingDirectory -eq $TargetDir) {
+        return $true
+    }
+
+    $exec.Command = 'C:\Windows\System32\wscript.exe'
+    $exec.Arguments = $desiredArgs
+    $exec.WorkingDirectory = $TargetDir
+
+    $tmpXml = Join-Path ([IO.Path]::GetTempPath()) 'gemini-workspace-task-update.xml'
+    try {
+        $doc.Save($tmpXml)
+        & schtasks.exe /create /tn $taskName /xml $tmpXml /f | Out-Null
+        if ($LASTEXITCODE -ne 0) {
+            throw "Failed to update scheduled task $taskName (exit code $LASTEXITCODE)"
+        }
+    } finally {
+        Remove-Item -LiteralPath $tmpXml -Force -ErrorAction SilentlyContinue
+    }
+    return $true
+}
+
 if ($Phase -eq 'pre') {
-    $task = Get-ScheduledTask -TaskName $taskName -TaskPath '\' -ErrorAction SilentlyContinue
-    $wasRunning = ($null -ne $task -and $task.State -eq 'Running') -or ((Get-GeminiWorkspaceProcesses).Count -gt 0)
+    $info = Get-TaskInfo
+    $wasRunning = $info.running -or ((Get-GeminiWorkspaceProcesses).Count -gt 0)
     @{ wasRunning = $wasRunning } | ConvertTo-Json -Compress | Set-Content -LiteralPath $statePath -Encoding UTF8
     Stop-GeminiWorkspaceService
     return
@@ -84,22 +132,14 @@ if ($Phase -eq 'post') {
         Pop-Location
     }
 
-    # Point \GeminiWorkspace scheduled task to Scoop's stable current directory
-    $task = Get-ScheduledTask -TaskName $taskName -TaskPath '\' -ErrorAction SilentlyContinue
-    if ($task) {
-        $action = New-ScheduledTaskAction `
-            -Execute 'C:\Windows\System32\wscript.exe' `
-            -Argument "//B //Nologo `"$vbsPath`"" `
-            -WorkingDirectory $PackageDir
-        Set-ScheduledTask -TaskName $taskName -TaskPath '\' -Action $action -ErrorAction Stop | Out-Null
-    }
+    $taskExists = Update-TaskTarget -TargetDir $PackageDir -VbsPath $vbsPath
 
-    $shouldStart = $null -ne $task
+    $shouldStart = $taskExists
     if (Test-Path -LiteralPath $statePath) {
         try {
             $state = Get-Content -LiteralPath $statePath -Raw | ConvertFrom-Json
             if ($null -ne $state.wasRunning) {
-                $shouldStart = [bool]$state.wasRunning -or ($null -ne $task)
+                $shouldStart = [bool]$state.wasRunning -or $taskExists
             }
         } catch {
             # keep default
@@ -108,15 +148,15 @@ if ($Phase -eq 'post') {
         }
     }
 
-    if ($shouldStart -and $task) {
-        & schtasks.exe /run /tn "\$taskName" | Out-Null
+    if ($shouldStart -and $taskExists) {
+        & schtasks.exe /run /tn $taskName | Out-Null
         if ($LASTEXITCODE -ne 0) {
-            throw "Failed to start scheduled task \$taskName (exit code $LASTEXITCODE)"
+            throw "Failed to start scheduled task $taskName (exit code $LASTEXITCODE)"
         }
         Start-Sleep -Seconds 2
-        $updatedTask = Get-ScheduledTask -TaskName $taskName -TaskPath '\' -ErrorAction SilentlyContinue
-        if ($updatedTask -and $updatedTask.State -ne 'Running') {
-            Write-Warning "Scheduled task \$taskName state is $($updatedTask.State) after start."
+        $after = Get-TaskInfo
+        if (-not $after.running) {
+            Write-Warning "Scheduled task $taskName is not Running after start."
         }
     }
 }
