@@ -7,15 +7,15 @@
     "architecture": {
         "64bit": {
             "url": "https://github.com/guohuiyuan/go-music-dl/releases/download/v1.1.8/music-dl-desktop-rust-windows-amd64.zip",
-            "hash": "a6e3b5eeb59181cc601bc04af4d8384a6e548789f268630f477629e6da03e6b2"
+            "hash": "6c60afb90cd47508115c00acc7e1f24709347cf1bad894fddf564843452802fa"
         },
         "32bit": {
             "url": "https://github.com/guohuiyuan/go-music-dl/releases/download/v1.1.8/music-dl-desktop-rust-windows-386.zip",
-            "hash": "b1a3b3ac26057af115597e2cb739ae3568df7a02ae6def14570b7e30082ac988"
+            "hash": "876ed7d31466c75423d85d27ac0923c6c0b6f9c3c3acee6f5fd72b1301b8ab75"
         },
         "arm64": {
             "url": "https://github.com/guohuiyuan/go-music-dl/releases/download/v1.1.8/music-dl-desktop-rust-windows-arm64.zip",
-            "hash": "1baf564a005c1e342597d4cdd847879a37221a8e06f2e9b725bd6807e1969503"
+            "hash": "962238de1ada37cde14b1822b7807c3e3e219ab795af97014433c4910020c206"
         }
     },
     "pre_install": "Get-ChildItem \"$dir\\music-dl-desktop*.exe\" | Rename-Item -NewName 'music-dl-desktop.exe'",
