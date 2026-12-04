@@ -1,10 +1,10 @@
 {
-    "version": "17.2.0",
+    "version": "17.2.2",
     "description": "Manually update the central Worker when needed and synchronize this computer's Claude/Codex/npm clients.",
     "homepage": "https://github.com/nonlog/central-memory-bridges",
     "license": "MIT",
     "url": [
-        "https://registry.npmjs.org/claude-mem/17.2.0#/release.json",
+        "https://registry.npmjs.org/claude-mem/17.2.2#/release.json",
         "https://raw.githubusercontent.com/nonlog/central-memory-bridges/e7f46799b601bea35902be9c183d5732f3d09601/deploy/windows/install-central-client.ps1",
         "https://raw.githubusercontent.com/nonlog/central-memory-bridges/5e69f97b8af5705e25d7b8b6b5f0b31cfb53b02c/deploy/windows/sync-claude-mem-central.ps1",
         "https://raw.githubusercontent.com/nonlog/central-memory-bridges/e7f46799b601bea35902be9c183d5732f3d09601/deploy/windows/claude-mem-remote-worker-guard.cjs",
@@ -12,7 +12,7 @@
         "https://raw.githubusercontent.com/nonlog/central-memory-bridges/e7f46799b601bea35902be9c183d5732f3d09601/deploy/windows/central-client-compatibility.json"
     ],
     "hash": [
-        "bfb82a88d5221d0fdc24b504b24bac19d0083f084fcbf2d54f6001d3e768508a",
+        "c9733d2f57de65f89c1ec0f2783ae7bf501a2c075372c49e4453405f57717637",
         "f85036bdf08cbad795280cd2f5276d532747016f2d8dfea88af0d0fdbdf45917",
         "0df585d8c3e58801847214aeab1268dedef384be18535dab3aaa22379e4c5652",
         "87c5f592b1eeba01bd74796e328c91d3931cecf53ee234fd9b18e8aba5318adf",
