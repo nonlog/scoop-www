@@ -1,21 +1,21 @@
 {
-    "version": "1.1.8",
+    "version": "1.1.9",
     "description": "Music search and download tool with desktop and CLI modes.",
     "homepage": "https://github.com/guohuiyuan/go-music-dl",
     "icon": "https://raw.githubusercontent.com/nonlog/scoop-www/master/icons/go-music-dl.ico",
     "license": "AGPL-3.0-only",
     "architecture": {
         "64bit": {
-            "url": "https://github.com/guohuiyuan/go-music-dl/releases/download/v1.1.8/music-dl-desktop-rust-windows-amd64.zip",
-            "hash": "487f548ccd5ceb85f385a5517792d0fb96b150d8e2735413d06809fb5e2b3d05"
+            "url": "https://github.com/guohuiyuan/go-music-dl/releases/download/v1.1.9/music-dl-desktop-rust-windows-amd64.zip",
+            "hash": "e17917e57b97c1bfb21804b5850777e6ebdc05ea2ce9c36b264e9c23840cdd96"
         },
         "32bit": {
-            "url": "https://github.com/guohuiyuan/go-music-dl/releases/download/v1.1.8/music-dl-desktop-rust-windows-386.zip",
-            "hash": "c4ca23baa20e2f90837aa1a0fafed49b58a41f1a05a2361a5279ae4fa9d4eca7"
+            "url": "https://github.com/guohuiyuan/go-music-dl/releases/download/v1.1.9/music-dl-desktop-rust-windows-386.zip",
+            "hash": "7982d5c737549a2095712cbdc18340c8156c445fc4c34c14791691735a4ce6ce"
         },
         "arm64": {
-            "url": "https://github.com/guohuiyuan/go-music-dl/releases/download/v1.1.8/music-dl-desktop-rust-windows-arm64.zip",
-            "hash": "9f0949c49e4bd5e1d105fa65e37407dc2d9fce138d092b61a80e00a272d86600"
+            "url": "https://github.com/guohuiyuan/go-music-dl/releases/download/v1.1.9/music-dl-desktop-rust-windows-arm64.zip",
+            "hash": "22891980df5aaca4dd355e47940104b104354452d66765d30366a40877fb9aff"
         }
     },
     "pre_install": "Get-ChildItem \"$dir\\music-dl-desktop*.exe\" | Rename-Item -NewName 'music-dl-desktop.exe'",
