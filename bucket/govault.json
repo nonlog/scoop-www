@@ -1,17 +1,17 @@
 {
-    "version": "0.9.4",
+    "version": "0.9.5",
     "description": "Fast, lightweight, zero-CGO native desktop client and CLI for Vaultwarden/Bitwarden.",
     "homepage": "https://github.com/txchen/govault",
     "icon": "https://raw.githubusercontent.com/txchen/govault/master/cmd/govault/assets/Icon.png",
     "license": "MIT",
     "architecture": {
         "64bit": {
-            "url": "https://github.com/txchen/govault/releases/download/v0.9.4/govault-0.9.4-windows-x64-setup.exe#/dl.7z",
-            "hash": "b904a5340a23bef8996edff7b2be8e868c4425a5748e8d834b3214b64970c985"
+            "url": "https://github.com/txchen/govault/releases/download/v0.9.5/govault-0.9.5-windows-x64-setup.exe#/dl.7z",
+            "hash": "b10380dd6c13fe36c75e309a8a3c21adc49fad7e49852329bde24ce658aea7a7"
         },
         "arm64": {
-            "url": "https://github.com/txchen/govault/releases/download/v0.9.4/govault-0.9.4-windows-arm64-setup.exe#/dl.7z",
-            "hash": "c94122e8ccbeb795de5a05be3f9c37fade75b1c70f01ed1c658cdb5913d2d6b3"
+            "url": "https://github.com/txchen/govault/releases/download/v0.9.5/govault-0.9.5-windows-arm64-setup.exe#/dl.7z",
+            "hash": "ffd23c49e37eb3d8c39fb9627522961b179d58614e5a583d107e191b373a8695"
         }
     },
     "pre_install": "Remove-Item -LiteralPath (Join-Path $dir 'Uninstall.exe') -Force -ErrorAction SilentlyContinue",
