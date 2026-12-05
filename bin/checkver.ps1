@@ -1,9 +1,9 @@
 if (!$env:SCOOP) {
-    $userScoop = Join-Path $env:USERPROFILE 'scoop'
-    if (Test-Path 'D:\Programs\Scoop') {
-        $env:SCOOP = 'D:\Programs\Scoop'
+    $scoopCmd = Get-Command scoop.ps1 -ErrorAction SilentlyContinue
+    if ($scoopCmd) {
+        $env:SCOOP = Split-Path (Split-Path $scoopCmd.Source -Parent) -Parent
     } else {
-        $env:SCOOP = $userScoop
+        $env:SCOOP = Join-Path $env:USERPROFILE 'scoop'
     }
 }
 

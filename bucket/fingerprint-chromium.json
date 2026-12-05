@@ -24,7 +24,7 @@
         }
     },
     "notes": [
-        "Kernel directory: D:\\Programs\\Scoop\\apps\\fingerprint-chromium\\current",
+        "Kernel directory: <scoop>\\apps\\fingerprint-chromium\\current",
         "Register that directory as a browser kernel in Ant Browser (Fingerprint Browser > Kernel Management); it must contain chrome.exe.",
         "The directory is repointed by 'scoop update fingerprint-chromium', so the kernel registration stays valid."
     ]

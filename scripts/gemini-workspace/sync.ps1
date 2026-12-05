@@ -51,7 +51,8 @@ function Stop-GeminiWorkspaceService {
 }
 
 function Resolve-NodeExe {
-    $scoopNode = 'D:\Programs\Scoop\apps\nodejs-lts\current\node.exe'
+    $scoopRoot = if ($env:SCOOP) { $env:SCOOP } else { Join-Path $env:USERPROFILE 'scoop' }
+    $scoopNode = Join-Path $scoopRoot 'apps\nodejs-lts\current\node.exe'
     if (Test-Path -LiteralPath $scoopNode -PathType Leaf) {
         return $scoopNode
     }

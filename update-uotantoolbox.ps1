@@ -6,7 +6,10 @@ $ErrorActionPreference = 'Stop'
 
 $bucketRoot = $PSScriptRoot
 $manifest = Join-Path $bucketRoot 'bucket\uotantoolbox.json'
-$scoopRoot = if ($env:SCOOP) { $env:SCOOP } else { 'D:\Programs\Scoop' }
+$scoopRoot = if ($env:SCOOP) { $env:SCOOP } else {
+    $scoopCmd = Get-Command scoop.ps1 -ErrorAction SilentlyContinue
+    if ($scoopCmd) { Split-Path (Split-Path $scoopCmd.Source -Parent) -Parent } else { Join-Path $env:USERPROFILE 'scoop' }
+}
 $scoop = Join-Path $scoopRoot 'shims\scoop.ps1'
 $scoopHome = Join-Path $scoopRoot 'apps\scoop\current'
 $checkver = Join-Path $scoopHome 'bin\checkver.ps1'

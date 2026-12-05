@@ -5,16 +5,16 @@
     "license": "MIT",
     "url": [
         "https://registry.npmjs.org/claude-mem/17.2.0#/release.json",
-        "https://raw.githubusercontent.com/nonlog/central-memory-bridges/5e69f97b8af5705e25d7b8b6b5f0b31cfb53b02c/deploy/windows/install-central-client.ps1",
-        "https://raw.githubusercontent.com/nonlog/central-memory-bridges/5e69f97b8af5705e25d7b8b6b5f0b31cfb53b02c/deploy/windows/sync-claude-mem-central.ps1",
-        "https://raw.githubusercontent.com/nonlog/central-memory-bridges/5e69f97b8af5705e25d7b8b6b5f0b31cfb53b02c/deploy/windows/claude-mem-remote-worker-guard.cjs",
-        "https://raw.githubusercontent.com/nonlog/central-memory-bridges/5e69f97b8af5705e25d7b8b6b5f0b31cfb53b02c/deploy/windows/claude-mem-ensure-launcher-path.cjs",
-        "https://raw.githubusercontent.com/nonlog/central-memory-bridges/5e69f97b8af5705e25d7b8b6b5f0b31cfb53b02c/deploy/windows/central-client-compatibility.json"
+        "https://raw.githubusercontent.com/nonlog/central-memory-bridges/63ac40ac219c21910076da3924d4983292e27837/deploy/windows/install-central-client.ps1",
+        "https://raw.githubusercontent.com/nonlog/central-memory-bridges/63ac40ac219c21910076da3924d4983292e27837/deploy/windows/sync-claude-mem-central.ps1",
+        "https://raw.githubusercontent.com/nonlog/central-memory-bridges/63ac40ac219c21910076da3924d4983292e27837/deploy/windows/claude-mem-remote-worker-guard.cjs",
+        "https://raw.githubusercontent.com/nonlog/central-memory-bridges/63ac40ac219c21910076da3924d4983292e27837/deploy/windows/claude-mem-ensure-launcher-path.cjs",
+        "https://raw.githubusercontent.com/nonlog/central-memory-bridges/63ac40ac219c21910076da3924d4983292e27837/deploy/windows/central-client-compatibility.json"
     ],
     "hash": [
         "bfb82a88d5221d0fdc24b504b24bac19d0083f084fcbf2d54f6001d3e768508a",
         "f85036bdf08cbad795280cd2f5276d532747016f2d8dfea88af0d0fdbdf45917",
-        "0df585d8c3e58801847214aeab1268dedef384be18535dab3aaa22379e4c5652",
+        "12bab70714d5f6db4164366f6e2bbc87b9a1c4e83f95c07019908cda60ee4af6",
         "87c5f592b1eeba01bd74796e328c91d3931cecf53ee234fd9b18e8aba5318adf",
         "27b10677c3f7999b093497309d73fb4edd0c5ed4b95d4b7addd55520e075cc04",
         "824ff98cab3215373fa60c643d859e178e225724760e4254faa8f8448dd5ff34"
@@ -41,11 +41,11 @@
     "autoupdate": {
         "url": [
             "https://registry.npmjs.org/claude-mem/$version#/release.json",
-            "https://raw.githubusercontent.com/nonlog/central-memory-bridges/5e69f97b8af5705e25d7b8b6b5f0b31cfb53b02c/deploy/windows/install-central-client.ps1",
-            "https://raw.githubusercontent.com/nonlog/central-memory-bridges/5e69f97b8af5705e25d7b8b6b5f0b31cfb53b02c/deploy/windows/sync-claude-mem-central.ps1",
-            "https://raw.githubusercontent.com/nonlog/central-memory-bridges/5e69f97b8af5705e25d7b8b6b5f0b31cfb53b02c/deploy/windows/claude-mem-remote-worker-guard.cjs",
-            "https://raw.githubusercontent.com/nonlog/central-memory-bridges/5e69f97b8af5705e25d7b8b6b5f0b31cfb53b02c/deploy/windows/claude-mem-ensure-launcher-path.cjs",
-            "https://raw.githubusercontent.com/nonlog/central-memory-bridges/5e69f97b8af5705e25d7b8b6b5f0b31cfb53b02c/deploy/windows/central-client-compatibility.json"
+            "https://raw.githubusercontent.com/nonlog/central-memory-bridges/63ac40ac219c21910076da3924d4983292e27837/deploy/windows/install-central-client.ps1",
+            "https://raw.githubusercontent.com/nonlog/central-memory-bridges/63ac40ac219c21910076da3924d4983292e27837/deploy/windows/sync-claude-mem-central.ps1",
+            "https://raw.githubusercontent.com/nonlog/central-memory-bridges/63ac40ac219c21910076da3924d4983292e27837/deploy/windows/claude-mem-remote-worker-guard.cjs",
+            "https://raw.githubusercontent.com/nonlog/central-memory-bridges/63ac40ac219c21910076da3924d4983292e27837/deploy/windows/claude-mem-ensure-launcher-path.cjs",
+            "https://raw.githubusercontent.com/nonlog/central-memory-bridges/63ac40ac219c21910076da3924d4983292e27837/deploy/windows/central-client-compatibility.json"
         ]
     },
     "notes": [

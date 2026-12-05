@@ -35,7 +35,7 @@
         }
     },
     "notes": [
-        "Profiles, database and settings persist in D:\\Programs\\Scoop\\persist\\ant-browser.",
+        "Profiles, database and settings persist in <scoop>\\persist\\ant-browser.",
         "Browser kernels are not bundled; place a fingerprint-chromium build in the persisted chrome directory."
     ]
 }

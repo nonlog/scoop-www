@@ -9,10 +9,14 @@ param(
 
     [string] $PreviousVersion = '',
 
-    [string] $RuntimeRoot = 'D:\Programs\Scoop\persist\agentdock'
+    [string] $RuntimeRoot = ''
 )
 
 $ErrorActionPreference = 'Stop'
+if ([string]::IsNullOrWhiteSpace($RuntimeRoot)) {
+    $scoopRoot = if ($env:SCOOP) { $env:SCOOP } else { Join-Path $env:USERPROFILE 'scoop' }
+    $RuntimeRoot = Join-Path $scoopRoot 'persist\agentdock'
+}
 $PackageDir = [IO.Path]::GetFullPath($PackageDir)
 $RuntimeRoot = [IO.Path]::GetFullPath($RuntimeRoot)
 $statePath = Join-Path ([IO.Path]::GetTempPath()) 'agentdock-scoop-state.json'
@@ -36,8 +40,9 @@ $tray = Join-Path $PackageDir 'agentdock-tray.exe'
 if (Test-Path -LiteralPath (Join-Path $PackageDir 'control-panel\agentdock-tray.exe')) {
     $tray = Join-Path $PackageDir 'control-panel\agentdock-tray.exe'
 }
-$oldAgent = 'D:\Programs\AgentDock\bin\agentdock.exe'
-$oldTray = 'D:\Programs\AgentDock\bin\agentdock-tray.exe'
+$legacyRoot = if ($env:AGENTDOCK_LEGACY_DIR) { $env:AGENTDOCK_LEGACY_DIR } else { '' }
+$oldAgent = if ($legacyRoot) { Join-Path $legacyRoot 'bin\agentdock.exe' } else { '' }
+$oldTray = if ($legacyRoot) { Join-Path $legacyRoot 'bin\agentdock-tray.exe' } else { '' }
 $manager = Join-Path $RuntimeRoot 'installer\manage-windows.ps1'
 $coreLauncher = Join-Path $RuntimeRoot 'start-agentdock.ps1'
 $tunnelLauncher = Join-Path $RuntimeRoot 'start-cloudflared.ps1'
@@ -136,12 +141,12 @@ if ($Phase -eq 'pre') {
         $previousAgent = Join-Path (Split-Path $PackageDir -Parent) "$PreviousVersion\agentdock.exe"
         if (Test-Path -LiteralPath $previousAgent -PathType Leaf) { $runtimeAgent = $previousAgent }
     }
-    $corePaths = @($agent, $runtimeAgent, $oldAgent)
+    $corePaths = @($agent, $runtimeAgent, $oldAgent) | Where-Object { -not [string]::IsNullOrWhiteSpace($_) }
     $trayPaths = @(
         $tray, $runtimeTray, $oldTray,
         (Join-Path $PackageDir '..\current\agentdock-tray.exe'),
         (Join-Path $PackageDir '..\current\control-panel\agentdock-tray.exe')
-    )
+    ) | Where-Object { -not [string]::IsNullOrWhiteSpace($_) }
     $coreProcesses = @(Get-ProcessesAtPath -Name 'agentdock' -Paths $corePaths)
     $trayProcesses = @(Get-ProcessesAtPath -Name 'agentdock-tray' -Paths $trayPaths)
     $coreService = Get-CoreServiceStatus -Binary $runtimeAgent

@@ -1,6 +1,6 @@
 # scoop-www
 
-Private Scoop bucket for personal Windows apps.
+Scoop bucket for Windows apps.
 
 ```powershell
 scoop bucket add www https://github.com/nonlog/scoop-www.git
