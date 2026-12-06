@@ -1,11 +1,11 @@
 {
-    "version": "4.2.0.53",
+    "version": "4.2.1.11",
     "description": "Unofficial WeChat Windows build patched with BetterWX for multi-instance, anti-revoke, and disabled updates.",
     "homepage": "https://github.com/zetaloop/BetterWX",
     "icon": "https://raw.githubusercontent.com/nonlog/scoop-www/master/icons/wechat.ico",
     "license": "Unknown",
-    "url": "https://github.com/nonlog/scoop-www/releases/download/wechat-4.2.0.53/WeChat-4.2.0.53.exe#/dl.7z",
-    "hash": "c22b8c227a52076b1758dd01e1083c1892e941802000150ac57eed41133e1cab",
+    "url": "https://github.com/nonlog/scoop-www/releases/download/wechat-4.2.1.11/WeChat-4.2.1.11.exe#/dl.7z",
+    "hash": "2e47b2ed9fcc52f8f16776b366ce0b16928b54fa6380b598acdf390da767ee79",
     "extract_dir": "Weixin",
     "shortcuts": [
         [
