@@ -1,8 +1,8 @@
 {
     "version": "1.16.0",
-    "description": "Your server, as a desktop. A lightweight SSH client with an OS-like UI. Nothing to install on the server.",
-    "homepage": "https://davish.app",
-    "icon": "https://raw.githubusercontent.com/nonlog/scoop-www/master/icons/davish.ico",
+    "description": "Your server, as a desktop. A lightweight SSH client with an OS-like UI.",
+    "homepage": "https://github.com/2hjaito/davish",
+    "icon": "https://raw.githubusercontent.com/2hjaito/davish/main/build/windows/icon.ico",
     "license": "GPL-3.0-only",
     "architecture": {
         "64bit": {
@@ -14,28 +14,71 @@
             "hash": "90706b1c101fc283654d2c6c1417ce31e240f012e08df68ce373dd75e36bf9c4"
         }
     },
-    "bin": "Davish.exe",
+    "bin": [
+        [
+            "Davish.exe",
+            "davish"
+        ]
+    ],
     "shortcuts": [
         [
             "Davish.exe",
             "Davish"
         ]
     ],
+    "post_install": [
+        "$appData = Join-Path $env:APPDATA 'davish'",
+        "$persistData = Join-Path $persist_dir 'data'",
+        "New-Item -ItemType Directory -Path $persist_dir -Force | Out-Null",
+        "New-Item -ItemType Directory -Path (Split-Path -Parent $appData) -Force | Out-Null",
+        "if (Test-Path -LiteralPath $appData) {",
+        "    $existing = Get-Item -LiteralPath $appData -Force",
+        "    if ($existing.LinkType) {",
+        "        $target = $existing.Target | Select-Object -First 1",
+        "        if (-not $target -or ([IO.Path]::GetFullPath($target).TrimEnd('\\') -ne [IO.Path]::GetFullPath($persistData).TrimEnd('\\'))) { Write-Warning 'Existing Davish data link was not changed.' }",
+        "    } else {",
+        "        if (-not $existing.PSIsContainer) { throw 'Existing Davish data path is not a directory.' }",
+        "        New-Item -ItemType Directory -Path $persistData -Force | Out-Null",
+        "        Get-ChildItem -LiteralPath $appData -Force | Copy-Item -Destination $persistData -Recurse -Force -ErrorAction Stop",
+        "        Remove-Item -LiteralPath $appData -Recurse -Force -ErrorAction Stop",
+        "    }",
+        "}",
+        "if (!(Test-Path -LiteralPath $persistData)) { New-Item -ItemType Directory -Path $persistData -Force | Out-Null }",
+        "if (!(Test-Path -LiteralPath $appData)) { New-DirectoryJunction $appData $persistData | Out-Null }"
+    ],
+    "post_uninstall": [
+        "$appData = Join-Path $env:APPDATA 'davish'",
+        "$persistData = Join-Path $persist_dir 'data'",
+        "if (Test-Path -LiteralPath $appData) {",
+        "    $existing = Get-Item -LiteralPath $appData -Force",
+        "    $target = $existing.Target | Select-Object -First 1",
+        "    if ($existing.LinkType -eq 'Junction' -and $target -and ([IO.Path]::GetFullPath($target).TrimEnd('\\') -eq [IO.Path]::GetFullPath($persistData).TrimEnd('\\'))) { Remove-Item -LiteralPath $appData -Force }",
+        "}"
+    ],
     "checkver": {
-        "github": "https://github.com/2hjaito/davish"
+        "url": "https://github.com/2hjaito/davish/releases/latest",
+        "regex": "/releases/tag/v([\\d.]+)"
     },
     "autoupdate": {
         "architecture": {
             "64bit": {
-                "url": "https://github.com/2hjaito/davish/releases/download/v$version/Davish-v$version-windows-amd64.zip"
+                "url": "https://github.com/2hjaito/davish/releases/download/v$version/Davish-v$version-windows-amd64.zip",
+                "hash": {
+                    "url": "https://github.com/2hjaito/davish/releases/download/v$version/SHA256SUMS.txt",
+                    "regex": "$sha256\\s+Davish-v$version-windows-amd64\\.zip"
+                }
             },
             "arm64": {
-                "url": "https://github.com/2hjaito/davish/releases/download/v$version/Davish-v$version-windows-arm64.zip"
+                "url": "https://github.com/2hjaito/davish/releases/download/v$version/Davish-v$version-windows-arm64.zip",
+                "hash": {
+                    "url": "https://github.com/2hjaito/davish/releases/download/v$version/SHA256SUMS.txt",
+                    "regex": "$sha256\\s+Davish-v$version-windows-arm64\\.zip"
+                }
             }
-        },
-        "hash": {
-            "url": "$baseurl/SHA256SUMS.txt"
         }
     },
-    "notes": "Update through Scoop ('scoop update davish') rather than the built-in updater."
+    "notes": [
+        "Davish stores its configuration in %APPDATA%\\davish; this path is redirected to Scoop's persistent data directory.",
+        "Passwords and key passphrases stay in the Windows Credential Manager. Requires Microsoft Edge WebView2 Runtime."
+    ]
 }
