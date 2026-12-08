@@ -1,0 +1,41 @@
+{
+    "version": "1.16.0",
+    "description": "Your server, as a desktop. A lightweight SSH client with an OS-like UI. Nothing to install on the server.",
+    "homepage": "https://davish.app",
+    "icon": "https://raw.githubusercontent.com/nonlog/scoop-www/master/icons/davish.ico",
+    "license": "GPL-3.0-only",
+    "architecture": {
+        "64bit": {
+            "url": "https://github.com/2hjaito/davish/releases/download/v1.16.0/Davish-v1.16.0-windows-amd64.zip",
+            "hash": "80c3e92a58538e89d6392763b09d9f32619f4c56af2d6cb76e02794893c5b64e"
+        },
+        "arm64": {
+            "url": "https://github.com/2hjaito/davish/releases/download/v1.16.0/Davish-v1.16.0-windows-arm64.zip",
+            "hash": "90706b1c101fc283654d2c6c1417ce31e240f012e08df68ce373dd75e36bf9c4"
+        }
+    },
+    "bin": "Davish.exe",
+    "shortcuts": [
+        [
+            "Davish.exe",
+            "Davish"
+        ]
+    ],
+    "checkver": {
+        "github": "https://github.com/2hjaito/davish"
+    },
+    "autoupdate": {
+        "architecture": {
+            "64bit": {
+                "url": "https://github.com/2hjaito/davish/releases/download/v$version/Davish-v$version-windows-amd64.zip"
+            },
+            "arm64": {
+                "url": "https://github.com/2hjaito/davish/releases/download/v$version/Davish-v$version-windows-arm64.zip"
+            }
+        },
+        "hash": {
+            "url": "$baseurl/SHA256SUMS.txt"
+        }
+    },
+    "notes": "Update through Scoop ('scoop update davish') rather than the built-in updater."
+}
