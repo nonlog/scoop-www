@@ -1,8 +1,8 @@
 {
     "version": "1.16.0",
     "description": "Your server, as a desktop. A lightweight SSH client with an OS-like UI.",
-    "homepage": "https://github.com/2hjaito/davish",
-    "icon": "https://raw.githubusercontent.com/2hjaito/davish/main/build/windows/icon.ico",
+    "homepage": "https://davish.app",
+    "icon": "https://raw.githubusercontent.com/nonlog/scoop-www/master/icons/davish.ico",
     "license": "GPL-3.0-only",
     "architecture": {
         "64bit": {
@@ -79,6 +79,7 @@
     },
     "notes": [
         "Davish stores its configuration in %APPDATA%\\davish; this path is redirected to Scoop's persistent data directory.",
+        "Update through Scoop (scoop update www/davish) rather than the built-in updater.",
         "Passwords and key passphrases stay in the Windows Credential Manager. Requires Microsoft Edge WebView2 Runtime."
     ]
 }
