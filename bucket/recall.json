@@ -15,25 +15,28 @@
     ],
     "installer": {
         "script": [
-            "$name = 'Herdr Agent Icons Max (TrueType)'",
             "$key = 'HKCU:\\Software\\Microsoft\\Windows NT\\CurrentVersion\\Fonts'",
-            "$target = \"$env:LOCALAPPDATA\\Microsoft\\Windows\\Fonts\\Recall-HerdrAgentIconsMax-$version.ttf\"",
-            "New-Item -ItemType Directory -Force (Split-Path $target) | Out-Null",
-            "New-Item -Path $key -Force | Out-Null",
-            "if (-not (Test-Path $target)) { Copy-Item \"$dir\\fonts\\HerdrAgentIconsMax-Regular.ttf\" $target -ErrorAction Stop }",
-            "New-ItemProperty -Path $key -Name $name -Value $target -PropertyType String -Force | Out-Null",
-            "Write-Host 'Restart your terminal to load the updated Herdr agent icons.'"
+            "$legacyName = 'Herdr Agent Icons Max (TrueType)'",
+            "if (Test-Path 'C:\\Windows\\Fonts\\OminiSymbols-Regular.ttf') {",
+            "    Remove-ItemProperty -Path $key -Name $legacyName -ErrorAction SilentlyContinue",
+            "    Remove-Item \"$env:LOCALAPPDATA\\Microsoft\\Windows\\Fonts\\Recall-HerdrAgentIconsMax-*.ttf\" -Force -ErrorAction SilentlyContinue",
+            "    Write-Host 'Using system-installed OminiSymbols for Recall agent icons.'",
+            "} else {",
+            "    $target = \"$env:LOCALAPPDATA\\Microsoft\\Windows\\Fonts\\OminiSymbols-Fallback-$version.ttf\"",
+            "    New-Item -ItemType Directory -Force (Split-Path $target) | Out-Null",
+            "    New-Item -Path $key -Force | Out-Null",
+            "    if (-not (Test-Path $target)) { Copy-Item \"$dir\\fonts\\HerdrAgentIconsMax-Regular.ttf\" $target -ErrorAction Stop }",
+            "    New-ItemProperty -Path $key -Name $legacyName -Value $target -PropertyType String -Force | Out-Null",
+            "}"
         ]
     },
     "uninstaller": {
         "script": [
             "if ($cmd -eq 'uninstall') {",
-            "    $name = 'Herdr Agent Icons Max (TrueType)'",
             "    $key = 'HKCU:\\Software\\Microsoft\\Windows NT\\CurrentVersion\\Fonts'",
-            "    $target = \"$env:LOCALAPPDATA\\Microsoft\\Windows\\Fonts\\Recall-HerdrAgentIconsMax-$version.ttf\"",
-            "    $registered = (Get-ItemProperty -Path $key -Name $name -ErrorAction SilentlyContinue).$name",
-            "    if ($registered -eq $target) { Remove-ItemProperty -Path $key -Name $name }",
-            "    if (Test-Path $target) { Remove-Item $target -Force -ErrorAction Continue }",
+            "    Remove-ItemProperty -Path $key -Name 'Herdr Agent Icons Max (TrueType)' -ErrorAction SilentlyContinue",
+            "    Remove-Item \"$env:LOCALAPPDATA\\Microsoft\\Windows\\Fonts\\Recall-HerdrAgentIconsMax-*.ttf\" -Force -ErrorAction SilentlyContinue",
+            "    Remove-Item \"$env:LOCALAPPDATA\\Microsoft\\Windows\\Fonts\\OminiSymbols-Fallback-*.ttf\" -Force -ErrorAction SilentlyContinue",
             "}"
         ]
     },
@@ -51,7 +54,7 @@
     "notes": [
         "This package follows the customized nonlog/Recall fork merged through upstream Recall 0.6.5.",
         "TUI source branding keeps distinct colors/icons with Unicode fallbacks.",
-        "Herdr icons are installed per-user with a versioned filename; restart your terminal after upgrading. Existing user font files are preserved. Set RECALL_ICON_STYLE=plain for Unicode fallbacks.",
+        "Agent icons (U+E1A0..U+E1CA) are rendered by the terminal font (Cascadia Code + OminiSymbols or CascadiaOmini). Set RECALL_ICON_STYLE=plain for Unicode fallbacks.",
         "Subagent sessions nest under their parent (Ctrl+E toggles); a clickable agent tab bar filters by agent (Alt+Left/Right cycles). Without a saved agent selection, only agents with indexed sessions are enabled.",
         "Droid local Trash/permanent delete validates UUID and session_start.id, and includes only the selected session's settings and backup files.",
         "Droid deletion affects local Factory files only, not Factory cloud-synced copies (cloudSessionSync is enabled by default).",
