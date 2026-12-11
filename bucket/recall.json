@@ -1,13 +1,13 @@
 {
-    "version": "0.6.5.10",
+    "version": "0.6.5.12",
     "description": "Local-first search, resume, handoff, usage tracking, and bulk session management for AI coding sessions.",
     "homepage": "https://github.com/nonlog/Recall",
     "license": "MIT",
     "depends": "www/rx",
     "architecture": {
         "64bit": {
-            "url": "https://github.com/nonlog/Recall/releases/download/v0.6.5.10/recall-windows-x86_64.zip",
-            "hash": "2523b17e35a849c89f634fa65043c230635265b9dbce068a4c8a34ed36a14543"
+            "url": "https://github.com/nonlog/Recall/releases/download/v0.6.5.12/recall-windows-x86_64.zip",
+            "hash": "dc146145348435697707a8824f071c3a0e8c8536c87bac7d7c01ae728d95fced"
         }
     },
     "bin": [
@@ -53,7 +53,7 @@
     "autoupdate": {
         "architecture": {
             "64bit": {
-                "url": "https://github.com/nonlog/Recall/releases/download/v$version/recall-windows-x86_64.zip"
+                "url": "https://github.com/nonlog/Recall/releases/download/v0.6.5.12/recall-windows-x86_64.zip"
             }
         }
     },
