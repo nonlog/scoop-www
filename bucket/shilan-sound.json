@@ -1,13 +1,13 @@
 {
-    "version": "4.1.0.0",
+    "version": "4.1.1.0",
     "description": "League of Legends voice assistant and language voice pack manager.",
     "homepage": "https://www.timeweii.com/sound.html",
     "license": "Unknown",
     "icon": "https://raw.githubusercontent.com/nonlog/scoop-www/master/icons/shilan-sound.ico",
     "architecture": {
         "64bit": {
-            "url": "https://cdn.sc1.timeweii.com/d/PanAlist189PCPan3/SoundInstaller/%E8%AF%97%E8%93%9D%E8%AF%AD%E9%9F%B3%E5%8A%A9%E6%89%8Bv4.1.0.0_Release.zip",
-            "hash": "f81c69a123051a88879d0022539d845b9702c0f30af42fb1d27888deb2b345af"
+            "url": "https://cdn.sc1.timeweii.com/d/PanAlist189PCPan3/SoundInstaller/%E8%AF%97%E8%93%9D%E8%AF%AD%E9%9F%B3%E5%8A%A9%E6%89%8Bv4.1.1.0_Release.zip",
+            "hash": "c2162de82ba6274e7b53ce7290dfe74d88d92e8c534e33487b2060817fa2e9a5"
         }
     },
     "bin": "SoundInstaller.exe",
