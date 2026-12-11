@@ -16,17 +16,18 @@
     "installer": {
         "script": [
             "$key = 'HKCU:\\Software\\Microsoft\\Windows NT\\CurrentVersion\\Fonts'",
-            "$legacyName = 'Herdr Agent Icons Max (TrueType)'",
+            "Remove-ItemProperty -Path $key -Name 'Herdr Agent Icons Max (TrueType)' -ErrorAction SilentlyContinue",
+            "Remove-Item \"$env:LOCALAPPDATA\\Microsoft\\Windows\\Fonts\\Recall-HerdrAgentIconsMax-*.ttf\" -Force -ErrorAction SilentlyContinue",
             "if (Test-Path 'C:\\Windows\\Fonts\\OminiSymbols-Regular.ttf') {",
-            "    Remove-ItemProperty -Path $key -Name $legacyName -ErrorAction SilentlyContinue",
-            "    Remove-Item \"$env:LOCALAPPDATA\\Microsoft\\Windows\\Fonts\\Recall-HerdrAgentIconsMax-*.ttf\" -Force -ErrorAction SilentlyContinue",
             "    Write-Host 'Using system-installed OminiSymbols for Recall agent icons.'",
-            "} else {",
-            "    $target = \"$env:LOCALAPPDATA\\Microsoft\\Windows\\Fonts\\OminiSymbols-Fallback-$version.ttf\"",
+            "} elseif (Test-Path \"$dir\\fonts\\OminiSymbols-Regular.ttf\") {",
+            "    $name = 'OminiSymbols (TrueType)'",
+            "    $target = \"$env:LOCALAPPDATA\\Microsoft\\Windows\\Fonts\\OminiSymbols-Regular.ttf\"",
             "    New-Item -ItemType Directory -Force (Split-Path $target) | Out-Null",
             "    New-Item -Path $key -Force | Out-Null",
-            "    if (-not (Test-Path $target)) { Copy-Item \"$dir\\fonts\\HerdrAgentIconsMax-Regular.ttf\" $target -ErrorAction Stop }",
-            "    New-ItemProperty -Path $key -Name $legacyName -Value $target -PropertyType String -Force | Out-Null",
+            "    Copy-Item \"$dir\\fonts\\OminiSymbols-Regular.ttf\" $target -Force -ErrorAction Stop",
+            "    New-ItemProperty -Path $key -Name $name -Value $target -PropertyType String -Force | Out-Null",
+            "    Write-Host 'Installed bundled OminiSymbols font; add OminiSymbols to your terminal font fallback and restart your terminal.'",
             "}"
         ]
     },
@@ -36,7 +37,12 @@
             "    $key = 'HKCU:\\Software\\Microsoft\\Windows NT\\CurrentVersion\\Fonts'",
             "    Remove-ItemProperty -Path $key -Name 'Herdr Agent Icons Max (TrueType)' -ErrorAction SilentlyContinue",
             "    Remove-Item \"$env:LOCALAPPDATA\\Microsoft\\Windows\\Fonts\\Recall-HerdrAgentIconsMax-*.ttf\" -Force -ErrorAction SilentlyContinue",
-            "    Remove-Item \"$env:LOCALAPPDATA\\Microsoft\\Windows\\Fonts\\OminiSymbols-Fallback-*.ttf\" -Force -ErrorAction SilentlyContinue",
+            "    $name = 'OminiSymbols (TrueType)'",
+            "    $target = \"$env:LOCALAPPDATA\\Microsoft\\Windows\\Fonts\\OminiSymbols-Regular.ttf\"",
+            "    if ((Get-ItemProperty -Path $key -Name $name -ErrorAction SilentlyContinue).$name -eq $target) {",
+            "        Remove-ItemProperty -Path $key -Name $name -ErrorAction SilentlyContinue",
+            "        Remove-Item $target -Force -ErrorAction SilentlyContinue",
+            "    }",
             "}"
         ]
     },
