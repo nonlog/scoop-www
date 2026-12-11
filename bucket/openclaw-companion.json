@@ -1,17 +1,17 @@
 {
-    "version": "2026.12.1",
+    "version": "2026.12.8",
     "description": "Windows companion suite for OpenClaw, including its system tray app, node, and PowerToys Command Palette extension.",
     "homepage": "https://github.com/openclaw/openclaw-windows-node",
     "icon": "https://raw.githubusercontent.com/nonlog/scoop-www/master/icons/openclaw-companion.ico",
     "license": "MIT",
     "architecture": {
         "64bit": {
-            "url": "https://github.com/openclaw/openclaw-windows-node/releases/download/v2026.12.1/OpenClawTray-2026.12.1-win-x64.zip",
-            "hash": "4b9582b5577988479bcd412949c589501b1944f3ba8dd46479c05ec5eb8e92e2"
+            "url": "https://github.com/openclaw/openclaw-windows-node/releases/download/v2026.12.8/OpenClawTray-2026.12.8-win-x64.zip",
+            "hash": "b01095a1b7083887248029f94f7af6b81ab27eec0276955a310c306d3f41e147"
         },
         "arm64": {
-            "url": "https://github.com/openclaw/openclaw-windows-node/releases/download/v2026.12.1/OpenClawTray-2026.12.1-win-arm64.zip",
-            "hash": "2e648f708833a85d5bbd64e76fd903234c53e4ad32372ca77fb64b80ebc65a24"
+            "url": "https://github.com/openclaw/openclaw-windows-node/releases/download/v2026.12.8/OpenClawTray-2026.12.8-win-arm64.zip",
+            "hash": "1fbd0f5bb589960cabf46655cdcf2086e5f25b60c3cb373232119afd64e14b0e"
         }
     },
     "bin": "OpenClaw.Tray.WinUI.exe",
