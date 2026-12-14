@@ -1,0 +1,42 @@
+{
+    "version": "0.2.51",
+    "description": "Free, open-source Chromium browser with Arc's sidebar, Dia's polish, uBlock Origin, and a CLI for your own agents.",
+    "homepage": "https://ardia.dev",
+    "icon": "https://raw.githubusercontent.com/nonlog/scoop-www/master/icons/ardia.ico",
+    "license": "GPL-3.0-only",
+    "architecture": {
+        "64bit": {
+            "url": "https://github.com/ardia-browser/ardia/releases/download/v0.2.51/Ardia-0.2.51-windows-x64-setup.exe",
+            "hash": "adda4537aef5f1eed78c47bfa271cccab42c9551dcceb557b13915bb52f7afb8"
+        },
+        "arm64": {
+            "url": "https://github.com/ardia-browser/ardia/releases/download/v0.2.51/Ardia-0.2.51-windows-arm64-setup.exe",
+            "hash": "51601c1ac6dbf92a256d4a66a78a913de9e3ac05f62149b3cd21ee712f5b6cd7"
+        }
+    },
+    "pre_install": "Expand-InnoArchive -Path \"$dir\\$fname\" -DestinationPath $dir -Removal",
+    "bin": "Ardia.exe",
+    "shortcuts": [
+        [
+            "Ardia.exe",
+            "Ardia"
+        ]
+    ],
+    "checkver": {
+        "url": "https://github.com/ardia-browser/ardia/releases/latest",
+        "regex": "/releases/tag/v([\\d.]+)"
+    },
+    "autoupdate": {
+        "architecture": {
+            "64bit": {
+                "url": "https://github.com/ardia-browser/ardia/releases/download/v$version/Ardia-$version-windows-x64-setup.exe"
+            },
+            "arm64": {
+                "url": "https://github.com/ardia-browser/ardia/releases/download/v$version/Ardia-$version-windows-arm64-setup.exe"
+            }
+        },
+        "hash": {
+            "url": "$url.sha256"
+        }
+    }
+}
