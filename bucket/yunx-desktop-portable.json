@@ -1,0 +1,57 @@
+{
+    "version": "1.3.4",
+    "description": "Official Windows desktop client for YunX.",
+    "homepage": "https://github.com/tidain/YunX-Desktop",
+    "license": "AGPL-3.0-only",
+    "architecture": {
+        "64bit": {
+            "url": "https://github.com/tidain/YunX-Desktop/releases/download/v1.3.4/YunX-Desktop-v1.3.4-win64-portable.zip",
+            "hash": "77c23dfee32d87f90a5a792d6d00c8c577fe62467c396c12158ea499c4dfac44"
+        }
+    },
+    "bin": "YunX-Desktop.exe",
+    "shortcuts": [
+        [
+            "YunX-Desktop.exe",
+            "YunX-Desktop"
+        ]
+    ],
+    "post_install": [
+        "$appData = Join-Path $env:USERPROFILE '.yunx-desktop'",
+        "$persistData = Join-Path $persist_dir 'appdata'",
+        "New-Item -ItemType Directory -Path $persist_dir -Force | Out-Null",
+        "if (Test-Path -LiteralPath $appData) {",
+        "    $existing = Get-Item -LiteralPath $appData -Force",
+        "    if ($existing.LinkType) {",
+        "        $target = $existing.Target | Select-Object -First 1",
+        "        if (-not $target -or ([IO.Path]::GetFullPath($target).TrimEnd('\\') -ne [IO.Path]::GetFullPath($persistData).TrimEnd('\\'))) { Write-Warning 'Existing YunX-Desktop data link was not changed.' }",
+        "    } else {",
+        "        New-Item -ItemType Directory -Path $persistData -Force | Out-Null",
+        "        Get-ChildItem -LiteralPath $appData -Force | Copy-Item -Destination $persistData -Recurse -Force -ErrorAction Stop",
+        "        Remove-Item -LiteralPath $appData -Recurse -Force -ErrorAction Stop",
+        "    }",
+        "}",
+        "if (!(Test-Path -LiteralPath $persistData)) { New-Item -ItemType Directory -Path $persistData -Force | Out-Null }",
+        "if (!(Test-Path -LiteralPath $appData)) { New-DirectoryJunction $appData $persistData | Out-Null }"
+    ],
+    "post_uninstall": [
+        "$appData = Join-Path $env:USERPROFILE '.yunx-desktop'",
+        "$persistData = Join-Path $persist_dir 'appdata'",
+        "if (Test-Path -LiteralPath $appData) {",
+        "    $existing = Get-Item -LiteralPath $appData -Force",
+        "    $target = $existing.Target | Select-Object -First 1",
+        "    if ($existing.LinkType -eq 'Junction' -and $target -and ([IO.Path]::GetFullPath($target).TrimEnd('\\') -eq [IO.Path]::GetFullPath($persistData).TrimEnd('\\'))) { Remove-Item -LiteralPath $appData -Force }",
+        "}"
+    ],
+    "checkver": {
+        "url": "https://github.com/tidain/YunX-Desktop/releases/latest",
+        "regex": "/releases/tag/v([\\d.]+)"
+    },
+    "autoupdate": {
+        "architecture": {
+            "64bit": {
+                "url": "https://github.com/tidain/YunX-Desktop/releases/download/v$version/YunX-Desktop-v$version-win64-portable.zip"
+            }
+        }
+    }
+}

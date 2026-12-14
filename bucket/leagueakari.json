@@ -1,0 +1,54 @@
+{
+    "version": "1.5.1",
+    "description": "An all-in-one toolkit for LeagueClient.",
+    "homepage": "https://leagueakari.github.io/",
+    "license": "MIT",
+    "architecture": {
+        "64bit": {
+            "url": "https://github.com/LeagueAkari/LeagueAkari/releases/download/v1.5.1/league-akari-win-x64.7z",
+            "hash": "9b7819d22a50afe13f6a0b382d45ec1da60d3979d25fa7e36f99b8e93221224a"
+        }
+    },
+    "bin": "LeagueAkari.exe",
+    "shortcuts": [
+        [
+            "LeagueAkari.exe",
+            "LeagueAkari"
+        ]
+    ],
+    "post_install": [
+        "$appData = Join-Path $env:APPDATA 'league-akari'",
+        "New-Item -ItemType Directory -Path $persist_dir -Force | Out-Null",
+        "New-Item -ItemType Directory -Path (Split-Path -Parent $appData) -Force | Out-Null",
+        "if (Test-Path -LiteralPath $appData) {",
+        "    $existing = Get-Item -LiteralPath $appData -Force",
+        "    if ($existing.LinkType) {",
+        "        $target = $existing.Target | Select-Object -First 1",
+        "        if (-not $target -or ([IO.Path]::GetFullPath($target).TrimEnd('\\') -ne [IO.Path]::GetFullPath($persist_dir).TrimEnd('\\'))) { Write-Warning 'Existing LeagueAkari data link was not changed.' }",
+        "    } else {",
+        "        Get-ChildItem -LiteralPath $appData -Force | Copy-Item -Destination $persist_dir -Recurse -Force -ErrorAction Stop",
+        "        Remove-Item -LiteralPath $appData -Recurse -Force -ErrorAction Stop",
+        "    }",
+        "}",
+        "if (!(Test-Path -LiteralPath $appData)) { New-DirectoryJunction $appData $persist_dir | Out-Null }"
+    ],
+    "post_uninstall": [
+        "$appData = Join-Path $env:APPDATA 'league-akari'",
+        "if (Test-Path -LiteralPath $appData) {",
+        "    $existing = Get-Item -LiteralPath $appData -Force",
+        "    $target = $existing.Target | Select-Object -First 1",
+        "    if ($existing.LinkType -eq 'Junction' -and $target -and ([IO.Path]::GetFullPath($target).TrimEnd('\\') -eq [IO.Path]::GetFullPath($persist_dir).TrimEnd('\\'))) { Remove-Item -LiteralPath $appData -Force }",
+        "}"
+    ],
+    "checkver": {
+        "url": "https://github.com/LeagueAkari/LeagueAkari/releases/latest",
+        "regex": "/releases/tag/v([\\d.]+)"
+    },
+    "autoupdate": {
+        "architecture": {
+            "64bit": {
+                "url": "https://github.com/LeagueAkari/LeagueAkari/releases/download/v$version/league-akari-win-x64.7z"
+            }
+        }
+    }
+}

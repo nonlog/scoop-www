@@ -1,0 +1,56 @@
+{
+    "version": "4.2.0",
+    "description": "Cross-platform lightweight desktop live streaming client for Douyin, Bilibili, Douyu, and Huya.",
+    "homepage": "https://github.com/chen-zeong/DTV",
+    "license": "MIT",
+    "architecture": {
+        "64bit": {
+            "url": "https://github.com/chen-zeong/DTV/releases/download/v4.2.0/DTV-4.2.0-amd64.msi",
+            "hash": "d8768a0f3abd92e4fdcb0ed1d210a255cb581cce25ef816d4418ca119a075799"
+        }
+    },
+    "extract_dir": "Programs\\DTV",
+    "bin": "dtv.exe",
+    "shortcuts": [
+        [
+            "dtv.exe",
+            "DTV"
+        ]
+    ],
+    "post_install": [
+        "$appData = Join-Path $env:LOCALAPPDATA 'com.dtv.app'",
+        "$persistData = Join-Path $persist_dir 'appdata'",
+        "New-Item -ItemType Directory -Path $persist_dir -Force | Out-Null",
+        "New-Item -ItemType Directory -Path (Split-Path -Parent $appData) -Force | Out-Null",
+        "if (Test-Path -LiteralPath $appData) {",
+        "    $existing = Get-Item -LiteralPath $appData -Force",
+        "    if ($existing.LinkType) {",
+        "        $target = $existing.Target | Select-Object -First 1",
+        "        if (-not $target -or ([IO.Path]::GetFullPath($target).TrimEnd('\\') -ne [IO.Path]::GetFullPath($persistData).TrimEnd('\\'))) { Write-Warning 'Existing DTV data link was not changed.' }",
+        "    } else {",
+        "        New-Item -ItemType Directory -Path $persistData -Force | Out-Null",
+        "        Get-ChildItem -LiteralPath $appData -Force | Copy-Item -Destination $persistData -Recurse -Force -ErrorAction Stop",
+        "        Remove-Item -LiteralPath $appData -Recurse -Force -ErrorAction Stop",
+        "    }",
+        "}",
+        "if (!(Test-Path -LiteralPath $persistData)) { New-Item -ItemType Directory -Path $persistData -Force | Out-Null }",
+        "if (!(Test-Path -LiteralPath $appData)) { New-DirectoryJunction $appData $persistData | Out-Null }"
+    ],
+    "post_uninstall": [
+        "$appData = Join-Path $env:LOCALAPPDATA 'com.dtv.app'",
+        "$persistData = Join-Path $persist_dir 'appdata'",
+        "if (Test-Path -LiteralPath $appData) {",
+        "    $existing = Get-Item -LiteralPath $appData -Force",
+        "    $target = $existing.Target | Select-Object -First 1",
+        "    if ($existing.LinkType -eq 'Junction' -and $target -and ([IO.Path]::GetFullPath($target).TrimEnd('\\') -eq [IO.Path]::GetFullPath($persistData).TrimEnd('\\'))) { Remove-Item -LiteralPath $appData -Force }",
+        "}"
+    ],
+    "checkver": "github",
+    "autoupdate": {
+        "architecture": {
+            "64bit": {
+                "url": "https://github.com/chen-zeong/DTV/releases/download/v$version/DTV-$version-amd64.msi"
+            }
+        }
+    }
+}

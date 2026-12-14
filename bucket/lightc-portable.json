@@ -1,0 +1,65 @@
+{
+    "version": "2.19.5",
+    "description": "Minimalist, lightweight, high-performance Windows C-drive cleanup tool.",
+    "homepage": "https://github.com/Chunyu33/light-c",
+    "license": {
+        "identifier": "Proprietary",
+        "url": "https://github.com/Chunyu33/light-c?tab=License-1-ov-file#License-1-ov-file"
+    },
+    "architecture": {
+        "64bit": {
+            "url": "https://github.com/Chunyu33/light-c/releases/download/v2.19.5/LightC_portable_x64_v2.19.5.zip",
+            "hash": "f7cb0242df5ed7cf8d6aec7340af93f537a46c1a22a2604a2f1544b8d1f2a19f"
+        }
+    },
+    "bin": "LightC.exe",
+    "shortcuts": [
+        [
+            "LightC.exe",
+            "LightC"
+        ]
+    ],
+    "post_install": [
+        "$appData = Join-Path $env:LOCALAPPDATA 'com.chunyu.LightC'",
+        "$persistData = Join-Path $persist_dir 'appdata'",
+        "New-Item -ItemType Directory -Path $persist_dir -Force | Out-Null",
+        "New-Item -ItemType Directory -Path (Split-Path -Parent $appData) -Force | Out-Null",
+        "if (Test-Path -LiteralPath $appData) {",
+        "    $existing = Get-Item -LiteralPath $appData -Force",
+        "    if ($existing.LinkType) {",
+        "        $target = $existing.Target | Select-Object -First 1",
+        "        if (-not $target -or ([IO.Path]::GetFullPath($target).TrimEnd('\\') -ne [IO.Path]::GetFullPath($persistData).TrimEnd('\\'))) { Write-Warning 'Existing LightC data link was not changed.' }",
+        "    } else {",
+        "        New-Item -ItemType Directory -Path $persistData -Force | Out-Null",
+        "        Get-ChildItem -LiteralPath $appData -Force | Copy-Item -Destination $persistData -Recurse -Force -ErrorAction Stop",
+        "        Remove-Item -LiteralPath $appData -Recurse -Force -ErrorAction Stop",
+        "    }",
+        "}",
+        "if (!(Test-Path -LiteralPath $persistData)) { New-Item -ItemType Directory -Path $persistData -Force | Out-Null }",
+        "if (!(Test-Path -LiteralPath $appData)) { New-DirectoryJunction $appData $persistData | Out-Null }"
+    ],
+    "post_uninstall": [
+        "$appData = Join-Path $env:LOCALAPPDATA 'com.chunyu.LightC'",
+        "$persistData = Join-Path $persist_dir 'appdata'",
+        "if (Test-Path -LiteralPath $appData) {",
+        "    $existing = Get-Item -LiteralPath $appData -Force",
+        "    $target = $existing.Target | Select-Object -First 1",
+        "    if ($existing.LinkType -eq 'Junction' -and $target -and ([IO.Path]::GetFullPath($target).TrimEnd('\\') -eq [IO.Path]::GetFullPath($persistData).TrimEnd('\\'))) { Remove-Item -LiteralPath $appData -Force }",
+        "}"
+    ],
+    "checkver": {
+        "url": "https://github.com/Chunyu33/light-c/releases/latest",
+        "regex": "/releases/tag/v([\\d.]+)"
+    },
+    "autoupdate": {
+        "architecture": {
+            "64bit": {
+                "url": "https://github.com/Chunyu33/light-c/releases/download/v$version/LightC_portable_x64_v$version.zip"
+            }
+        },
+        "hash": {
+            "url": "$baseurl/SHA256SUMS.txt",
+            "regex": "$sha256\\s+LightC_portable_x64_v$version\\.zip"
+        }
+    }
+}
