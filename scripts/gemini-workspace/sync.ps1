@@ -13,6 +13,33 @@ $PackageDir = [IO.Path]::GetFullPath($PackageDir)
 $taskName = '\GeminiWorkspace'
 $statePath = Join-Path ([IO.Path]::GetTempPath()) 'gemini-workspace-scoop-state.json'
 
+function Test-IsAdmin {
+    try {
+        $identity = [Security.Principal.WindowsIdentity]::GetCurrent()
+        $principal = New-Object Security.Principal.WindowsPrincipal($identity)
+        return $principal.IsInRole([Security.Principal.WindowsBuiltInRole]::Administrator)
+    } catch {
+        return $false
+    }
+}
+
+function Resolve-StablePackageDir {
+    param([string] $Dir)
+
+    $full = [IO.Path]::GetFullPath($Dir).TrimEnd('\')
+    if ((Split-Path -Leaf $full) -ieq 'current') {
+        return $full
+    }
+    $parent = Split-Path -Parent $full
+    if ($parent) {
+        $currentDir = Join-Path $parent 'current'
+        if (Test-Path -LiteralPath $currentDir -PathType Container) {
+            return $currentDir
+        }
+    }
+    return $full
+}
+
 function Get-TaskInfo {
     $out = & schtasks.exe /query /tn $taskName /fo LIST 2>$null
     if ($LASTEXITCODE -ne 0) {
@@ -89,8 +116,12 @@ function Update-TaskTarget {
     $tmpXml = Join-Path ([IO.Path]::GetTempPath()) 'gemini-workspace-task-update.xml'
     try {
         $doc.Save($tmpXml)
-        & schtasks.exe /create /tn $taskName /xml $tmpXml /f | Out-Null
+        & schtasks.exe /create /tn $taskName /xml $tmpXml /f 2>&1 | Out-Null
         if ($LASTEXITCODE -ne 0) {
+            if (-not (Test-IsAdmin)) {
+                Write-Warning "Skipping scheduled task $taskName update (exit code $LASTEXITCODE): task requires Administrator privileges."
+                return $true
+            }
             throw "Failed to update scheduled task $taskName (exit code $LASTEXITCODE)"
         }
     } finally {
@@ -117,7 +148,8 @@ if ($Phase -eq 'uninstall') {
 
 if ($Phase -eq 'post') {
     $nodeExe = Resolve-NodeExe
-    $vbsPath = Join-Path $PackageDir 'start-hidden.vbs'
+    $stableDir = Resolve-StablePackageDir -Dir $PackageDir
+    $vbsPath = Join-Path $stableDir 'start-hidden.vbs'
     if (!(Test-Path -LiteralPath $vbsPath -PathType Leaf)) {
         throw "Missing launcher script: $vbsPath"
     }
@@ -133,7 +165,7 @@ if ($Phase -eq 'post') {
         Pop-Location
     }
 
-    $taskExists = Update-TaskTarget -TargetDir $PackageDir -VbsPath $vbsPath
+    $taskExists = Update-TaskTarget -TargetDir $stableDir -VbsPath $vbsPath
 
     $shouldStart = $taskExists
     if (Test-Path -LiteralPath $statePath) {
@@ -150,8 +182,16 @@ if ($Phase -eq 'post') {
     }
 
     if ($shouldStart -and $taskExists) {
-        & schtasks.exe /run /tn $taskName | Out-Null
+        if (-not (Test-IsAdmin) -and (Get-GeminiWorkspaceProcesses).Count -gt 0) {
+            Write-Warning "New version installed to $stableDir, but the running elevated $taskName service could not be restarted without Administrator privileges. Restart $taskName as Administrator or on next logon."
+            return
+        }
+        & schtasks.exe /run /tn $taskName 2>&1 | Out-Null
         if ($LASTEXITCODE -ne 0) {
+            if (-not (Test-IsAdmin)) {
+                Write-Warning "New version installed to $stableDir, but starting elevated task $taskName requires Administrator privileges (exit code $LASTEXITCODE)."
+                return
+            }
             throw "Failed to start scheduled task $taskName (exit code $LASTEXITCODE)"
         }
         Start-Sleep -Seconds 2
