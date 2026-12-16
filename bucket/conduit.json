@@ -1,13 +1,13 @@
 {
-    "version": "0.1.59",
+    "version": "0.1.60",
     "description": "Battery-first phone/Windows companion for clipboard, screenshots, notifications, and file handoff.",
     "homepage": "https://github.com/nonlog/Conduit",
     "icon": "https://raw.githubusercontent.com/nonlog/Conduit/v0.1.20/windows/conduit-daemon/assets/conduit-icon.ico",
     "license": "Unknown",
     "architecture": {
         "64bit": {
-            "url": "https://github.com/nonlog/Conduit/releases/download/v0.1.59/Conduit-0.1.59-windows-x64.zip",
-            "hash": "5281c07c5da100f323ffb34e60a834163acdfaa896b3142672cb9f091a179e07"
+            "url": "https://github.com/nonlog/Conduit/releases/download/v0.1.60/Conduit-0.1.60-windows-x64.zip",
+            "hash": "eeb64da0eebd2fed1bd2be87714db7564b0ff7d4b0a4bb76a9a94454d8a569f2"
         }
     },
     "bin": "conduit-rune.exe",
