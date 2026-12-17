@@ -1,13 +1,13 @@
 {
-    "version": "0.28.1",
+    "version": "0.28.2",
     "description": "Native all-in-one workspace for databases, SSH, SFTP, terminals, remote desktop, monitoring, and AI.",
     "homepage": "https://github.com/feigeCode/navop",
     "icon": "https://raw.githubusercontent.com/nonlog/scoop-www/master/icons/navop.ico",
     "license": "Apache-2.0",
     "architecture": {
         "64bit": {
-            "url": "https://github.com/feigeCode/navop/releases/download/v0.28.1/navop-0.28.1-windows-x64-portable.zip",
-            "hash": "92a869ed9dbee48c1087d91a143cec87204f0d3872ed583017b688eff6fcc075"
+            "url": "https://github.com/feigeCode/navop/releases/download/v0.28.2/navop-0.28.2-windows-x64-portable.zip",
+            "hash": "743c20226ad6c2862da2b9082d25f70ed291362f9888b44174a8e3ff0129eb58"
         }
     },
     "bin": "navop.exe",
