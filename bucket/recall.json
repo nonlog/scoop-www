@@ -1,80 +1,29 @@
 {
-    "version": "0.6.5.12",
-    "description": "Local-first search, resume, handoff, usage tracking, and bulk session management for AI coding sessions.",
-    "homepage": "https://github.com/nonlog/Recall",
+    "version": "1.1.0",
+    "description": "Local-first search, resume, handoff, usage tracking, and session management for AI coding sessions.",
+    "homepage": "https://github.com/samzong/Recall",
     "license": "MIT",
-    "depends": "www/rx",
     "architecture": {
         "64bit": {
-            "url": "https://github.com/nonlog/Recall/releases/download/v0.6.5.12/recall-windows-x86_64.zip",
-            "hash": "dc146145348435697707a8824f071c3a0e8c8536c87bac7d7c01ae728d95fced"
+            "url": "https://github.com/samzong/Recall/releases/download/v1.1.0/recall-windows-x86_64.zip",
+            "hash": "d0b0fd3c82db04752dae985d178fe0b827fe191cd758da4815e23d0090954e5b"
         }
     },
     "bin": [
         "recall.exe"
     ],
-    "installer": {
-        "script": [
-            "$key = 'HKCU:\\Software\\Microsoft\\Windows NT\\CurrentVersion\\Fonts'",
-            "Remove-ItemProperty -Path $key -Name 'Herdr Agent Icons Max (TrueType)' -ErrorAction SilentlyContinue",
-            "Remove-Item \"$env:LOCALAPPDATA\\Microsoft\\Windows\\Fonts\\Recall-HerdrAgentIconsMax-*.ttf\" -Force -ErrorAction SilentlyContinue",
-            "if (Test-Path 'C:\\Windows\\Fonts\\OminiSymbols-Regular.ttf') {",
-            "    Write-Host 'Using system-installed OminiSymbols for Recall agent icons.'",
-            "} elseif (Test-Path \"$dir\\fonts\\OminiSymbols-Regular.ttf\") {",
-            "    $name = 'OminiSymbols (TrueType)'",
-            "    $target = \"$env:LOCALAPPDATA\\Microsoft\\Windows\\Fonts\\OminiSymbols-Regular.ttf\"",
-            "    New-Item -ItemType Directory -Force (Split-Path $target) | Out-Null",
-            "    New-Item -Path $key -Force | Out-Null",
-            "    Copy-Item \"$dir\\fonts\\OminiSymbols-Regular.ttf\" $target -Force -ErrorAction Stop",
-            "    New-ItemProperty -Path $key -Name $name -Value $target -PropertyType String -Force | Out-Null",
-            "    Write-Host 'Installed bundled OminiSymbols font; add OminiSymbols to your terminal font fallback and restart your terminal.'",
-            "}"
-        ]
-    },
-    "uninstaller": {
-        "script": [
-            "if ($cmd -eq 'uninstall') {",
-            "    $key = 'HKCU:\\Software\\Microsoft\\Windows NT\\CurrentVersion\\Fonts'",
-            "    Remove-ItemProperty -Path $key -Name 'Herdr Agent Icons Max (TrueType)' -ErrorAction SilentlyContinue",
-            "    Remove-Item \"$env:LOCALAPPDATA\\Microsoft\\Windows\\Fonts\\Recall-HerdrAgentIconsMax-*.ttf\" -Force -ErrorAction SilentlyContinue",
-            "    $name = 'OminiSymbols (TrueType)'",
-            "    $target = \"$env:LOCALAPPDATA\\Microsoft\\Windows\\Fonts\\OminiSymbols-Regular.ttf\"",
-            "    if ((Get-ItemProperty -Path $key -Name $name -ErrorAction SilentlyContinue).$name -eq $target) {",
-            "        Remove-ItemProperty -Path $key -Name $name -ErrorAction SilentlyContinue",
-            "        Remove-Item $target -Force -ErrorAction SilentlyContinue",
-            "    }",
-            "}"
-        ]
-    },
     "checkver": {
-        "url": "https://github.com/nonlog/Recall/releases/latest",
-        "regex": "/releases/tag/(?:v|V)?([\\d.]+)"
+        "github": "https://github.com/samzong/Recall"
     },
     "autoupdate": {
         "architecture": {
             "64bit": {
-                "url": "https://github.com/nonlog/Recall/releases/download/v$version/recall-windows-x86_64.zip"
+                "url": "https://github.com/samzong/Recall/releases/download/v$version/recall-windows-x86_64.zip"
             }
         }
     },
     "notes": [
-        "This package follows the customized nonlog/Recall fork merged through upstream Recall 0.6.5.",
-        "TUI source branding keeps distinct colors/icons with Unicode fallbacks.",
-        "Agent icons (U+E1A0..U+E1CA) are rendered by the terminal font (Cascadia Code + OminiSymbols or CascadiaOmini). Set RECALL_ICON_STYLE=plain for Unicode fallbacks.",
-        "Subagent sessions nest under their parent (Ctrl+E toggles); a clickable agent tab bar filters by agent (Alt+Left/Right cycles). Without a saved agent selection, only agents with indexed sessions are enabled.",
-        "Droid local Trash/permanent delete validates UUID and session_start.id, and includes only the selected session's settings and backup files.",
-        "Droid deletion affects local Factory files only, not Factory cloud-synced copies (cloudSessionSync is enabled by default).",
-        "Delete moves selected/current sessions to Recall trash; Ctrl+D moves them to trash and Ctrl+Shift+D permanently deletes them. Use `recall session trash list`, `restore`, and `empty --yes` to manage entries. Bulk selection uses Insert, Ctrl+Space, or Space while the search box is empty.",
-        "Native-aware deletion now covers every source currently indexed on LOG: stale paths are re-resolved only inside trusted stores; Copilot Chat/CLI and Grok use source-specific file/directory rules; ZCode Trash uses a verified SQLite backup before native row deletion.",
-        "Scoop persists both trash and data across upgrades; recall.db lives under the persisted data directory on Windows.",
-        "Codex native titles follow state_5.sqlite plus the latest session_index.jsonl rename.",
-        "Claude Code and Pi titles follow native/generated metadata (custom-title/ai-title and session_info.name) before prompt fallback.",
-        "Skill Audit recognizes shared, Pi, Gemini, OpenCode, and Windows backslash skill paths.",
-        "The bottom shortcut bar follows upstream: Ctrl+S runs Sync and Ctrl+P opens Settings.",
-        "The separate www/rx dependency provides rx, rxc, rxx, rxo, rxp, rxd, and rxk; it updates independently from Recall."
-    ],
-    "persist": [
-        "trash",
-        "data"
+        "Tracks official samzong/Recall releases (with built-in 16x16 Kitty/Sixel agent icons for all 44 sources).",
+        "Install the official delete extension with: recall extension install delete"
     ]
 }
