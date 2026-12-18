@@ -1,13 +1,13 @@
 {
-    "version": "3.16.0",
+    "version": "3.17.0",
     "description": "Free Windows, Mac and Linux cleaner, scanner, and more.",
     "homepage": "https://github.com/AdventDevInc/kudu",
     "icon": "https://raw.githubusercontent.com/nonlog/scoop-www/master/icons/kudu.ico",
     "license": "MIT",
     "architecture": {
         "64bit": {
-            "url": "https://github.com/AdventDevInc/kudu/releases/download/v3.16.0/Kudu-Setup-3.16.0.exe#/dl.7z",
-            "hash": "a88269b41d445106ed9995e6cd3c64279c9e814de348f825a8e29aaba9495545"
+            "url": "https://github.com/AdventDevInc/kudu/releases/download/v3.17.0/Kudu-Setup-3.17.0.exe#/dl.7z",
+            "hash": "a19dc00a7eeda53aeadb86639bf3c646876ed03f1e47c3da6804324c81247b02"
         }
     },
     "pre_install": [
