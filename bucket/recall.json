@@ -1,17 +1,15 @@
 {
-    "version": "1.1.0",
+    "version": "1.2.0",
     "description": "Local-first search, resume, handoff, usage tracking, and session management for AI coding sessions.",
     "homepage": "https://github.com/samzong/Recall",
     "license": "MIT",
     "architecture": {
         "64bit": {
-            "url": "https://github.com/samzong/Recall/releases/download/v1.1.0/recall-windows-x86_64.zip",
-            "hash": "d0b0fd3c82db04752dae985d178fe0b827fe191cd758da4815e23d0090954e5b"
+            "url": "https://github.com/samzong/Recall/releases/download/v1.2.0/recall-windows-x86_64.zip",
+            "hash": "f74762ee58380f01c7bfff85c82a472d12696ae928fe251daec18cb56acf51f6"
         }
     },
-    "bin": [
-        "recall.exe"
-    ],
+    "bin": "recall.exe",
     "checkver": {
         "github": "https://github.com/samzong/Recall"
     },
