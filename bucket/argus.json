@@ -1,12 +1,12 @@
 {
-    "version": "0.9.0",
+    "version": "0.9.1",
     "description": "A fast, modern and informative task manager for Windows.",
     "homepage": "https://argustask.com/en/",
     "license": "AGPL-3.0-or-later",
     "architecture": {
         "64bit": {
-            "url": "https://github.com/Ray-lea/Argus/releases/download/v0.9.0/Argus_0.9.0_x64.exe",
-            "hash": "65a94ac27f35051c5f81bb4a95917b99935d23b8edb0b887614996208faa6ff9"
+            "url": "https://github.com/Ray-lea/Argus/releases/download/v0.9.1/Argus_0.9.1_x64.exe",
+            "hash": "5a31d747612d70aaa94b4ea3822defb1ca948f0c1aa236446dc56589cd53d541"
         }
     },
     "pre_install": "$file = Get-ChildItem -LiteralPath \"$dir\" -Filter 'Argus_*_x64.exe' -File | Select-Object -First 1; if (-not $file) { throw 'Argus portable executable not found.' }; Rename-Item -LiteralPath $file.FullName -NewName 'Argus.exe'",
