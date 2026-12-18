@@ -1,5 +1,5 @@
 {
-    "version": "3.0.0",
+    "version": "3.0.1",
     "description": "Terminal YouTube client for searching, watching, and downloading videos using fzf, chafa, mpv, and yt-dlp.",
     "homepage": "https://github.com/krishnassh/gophertube",
     "icon": "https://raw.githubusercontent.com/krishnassh/gophertube/main/assets/logo.png",
@@ -15,16 +15,16 @@
     },
     "architecture": {
         "64bit": {
-            "url": "https://github.com/krishnassh/gophertube/releases/download/v3.0.0/gophertube-windows-amd64-v3.0.0.exe#/gophertube.exe",
-            "hash": "96599af585f68226924afb209976cb1a7471e14a852d98d12da5ffe99010f940"
+            "url": "https://github.com/krishnassh/gophertube/releases/download/v3.0.1/gophertube-windows-amd64-v3.0.1.exe#/gophertube.exe",
+            "hash": "0ae9a1bbecee5d282ff6b966fe610f2b6db4c9e7de3bd548c4ed417038d22ee7"
         },
         "arm64": {
-            "url": "https://github.com/krishnassh/gophertube/releases/download/v3.0.0/gophertube-windows-arm64-v3.0.0.exe#/gophertube.exe",
-            "hash": "d8aca1561277b6aa9e904008ee62b00ec96ed3c3175571354fcde3f2317d783c"
+            "url": "https://github.com/krishnassh/gophertube/releases/download/v3.0.1/gophertube-windows-arm64-v3.0.1.exe#/gophertube.exe",
+            "hash": "aa9c6298a6da335e795a47eb8aed36eb611fb3523174785407af90aa93d083da"
         },
         "32bit": {
-            "url": "https://github.com/krishnassh/gophertube/releases/download/v3.0.0/gophertube-windows-386-v3.0.0.exe#/gophertube.exe",
-            "hash": "2d7b2fc76277251c33f0b9ae2f7b924568e55d8a41ba07afd83f52f73295c6bd"
+            "url": "https://github.com/krishnassh/gophertube/releases/download/v3.0.1/gophertube-windows-386-v3.0.1.exe#/gophertube.exe",
+            "hash": "29c60fd25fafeb015a07b280f99791632f927e63879f3a60ea9ec8539e72d549"
         }
     },
     "bin": "gophertube.exe",
