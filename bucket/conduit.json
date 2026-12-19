@@ -7,7 +7,7 @@
     "architecture": {
         "64bit": {
             "url": "https://github.com/nonlog/Conduit/releases/download/v0.1.65/Conduit-0.1.65-windows-x64.zip",
-            "hash": "6663267e467ee22381cdafb62fb5458bcdb55c125d6aaa90a1551e33918b2b87"
+            "hash": "02e3151999fefdc196094cb94757c4338dcf6281057c5c45e979bee4f4b08750"
         }
     },
     "bin": "conduit-rune.exe",
