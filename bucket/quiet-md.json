@@ -1,13 +1,13 @@
 {
-    "version": "0.2.13",
+    "version": "0.2.14",
     "description": "A fast, local-first Markdown notes app and rich-text editor.",
     "homepage": "https://github.com/s1dashu/quiet-md",
     "icon": "https://raw.githubusercontent.com/s1dashu/quiet-md/main/assets/branding/app-icon.ico",
     "license": "MIT",
     "architecture": {
         "64bit": {
-            "url": "https://github.com/s1dashu/quiet-md/releases/download/v0.2.13/quiet-md-0.2.13-windows-x64-setup.exe",
-            "hash": "2f85dac234b31d481378f6159eca5e472c1e686336cd0d8a4ebe902f28e0138a"
+            "url": "https://github.com/s1dashu/quiet-md/releases/download/v0.2.14/quiet-md-0.2.14-windows-x64-setup.exe",
+            "hash": "fae8f0e46c3ec0b4284b18ca251900b2e45262af4795ee6c9292452e3a8c1c2a"
         }
     },
     "pre_install": "Expand-InnoArchive -Path \"$dir\\$fname\" -DestinationPath $dir -Removal",
