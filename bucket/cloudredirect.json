@@ -1,0 +1,45 @@
+{
+    "version": "2.7.0",
+    "description": "Redirect Steam Cloud saves for Lua games to Google Drive, OneDrive, R2/S3, or a local folder.",
+    "homepage": "https://github.com/madoiscool/CloudRedirect",
+    "license": "MIT",
+    "architecture": {
+        "64bit": {
+            "url": [
+                "https://github.com/madoiscool/CloudRedirect/releases/download/v2.7.0/CloudRedirect.exe",
+                "https://github.com/madoiscool/CloudRedirect/releases/download/v2.7.0/cloud_redirect.dll"
+            ],
+            "hash": [
+                "8d36b55583a64aadb5e19e7f97cf31f8e83626e9fdca1bcc418234a36dd77176",
+                "8ae820b7430fb17ede7da07f7c5561238ee562e095d945143950859b02fb88d4"
+            ]
+        }
+    },
+    "bin": "CloudRedirect.exe",
+    "shortcuts": [
+        [
+            "CloudRedirect.exe",
+            "CloudRedirect"
+        ]
+    ],
+    "post_install": [
+        "$steamPath = (Get-ItemProperty -Path 'HKCU:\\Software\\Valve\\Steam' -ErrorAction SilentlyContinue).SteamPath",
+        "if ($steamPath -and (Test-Path (Join-Path $steamPath 'Steam.exe'))) {",
+        "    Copy-Item -LiteralPath \"$dir\\cloud_redirect.dll\" -Destination (Join-Path $steamPath 'cloud_redirect.dll') -Force",
+        "    Write-Host \"cloud_redirect.dll deployed to $steamPath\"",
+        "} else {",
+        "    Write-Warning 'Steam folder not found. Copy cloud_redirect.dll to your Steam root manually.'",
+        "}"
+    ],
+    "checkver": "github",
+    "autoupdate": {
+        "architecture": {
+            "64bit": {
+                "url": [
+                    "https://github.com/madoiscool/CloudRedirect/releases/download/v$version/CloudRedirect.exe",
+                    "https://github.com/madoiscool/CloudRedirect/releases/download/v$version/cloud_redirect.dll"
+                ]
+            }
+        }
+    }
+}
