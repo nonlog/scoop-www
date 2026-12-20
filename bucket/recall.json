@@ -9,7 +9,9 @@
             "hash": "f74762ee58380f01c7bfff85c82a472d12696ae928fe251daec18cb56acf51f6"
         }
     },
-    "bin": "recall.exe",
+    "bin": [
+        "recall.exe"
+    ],
     "checkver": {
         "github": "https://github.com/samzong/Recall"
     },
@@ -21,7 +23,7 @@
         }
     },
     "notes": [
-        "Tracks official samzong/Recall releases (with built-in 16x16 Kitty/Sixel agent icons for all 44 sources).",
-        "Install the official delete extension with: recall extension install delete"
+        "Tracks official samzong/Recall releases (with built-in Kitty/Sixel agent icons for all 44 sources).",
+        "Install official extensions with: recall extension install delete / recall extension install r2"
     ]
 }
