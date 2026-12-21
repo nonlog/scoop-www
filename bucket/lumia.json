@@ -1,13 +1,13 @@
 {
-    "version": "0.2.5",
+    "version": "0.2.6",
     "description": "Small, polished, high-performance cross-platform image viewer built with Rust and GPUI.",
     "homepage": "https://github.com/iFence/Lumia",
     "icon": "https://raw.githubusercontent.com/nonlog/scoop-www/master/icons/lumia.ico",
     "license": "MIT",
     "architecture": {
         "64bit": {
-            "url": "https://github.com/iFence/Lumia/releases/download/v0.2.5/lumia-portable-windows-x64.zip",
-            "hash": "a9923d3f929dbc1f36d3611981b28b1615500bb037db81c6d2afa1213d48e88c"
+            "url": "https://github.com/iFence/Lumia/releases/download/v0.2.6/lumia-portable-windows-x64.zip",
+            "hash": "3b278a374c443b9209d2146071062c9636a2744d849854927a549848b733017f"
         }
     },
     "bin": "lumia-app.exe",
