@@ -1,13 +1,13 @@
 {
-    "version": "4.4.5",
+    "version": "4.4.6",
     "description": "Terminal music player for a private, local music library.",
     "homepage": "https://github.com/ravachol/kew",
     "icon": "https://raw.githubusercontent.com/nonlog/scoop-www/master/icons/kew.ico",
     "license": "GPL-2.0-or-later",
     "architecture": {
         "64bit": {
-            "url": "https://github.com/ravachol/kew/releases/download/v4.4.5/kew-4.4.5-windows-x64.exe",
-            "hash": "23fc4cc0fc323b9256120a10a8eec9c75fb53530ecf0487c39a320cddd213473"
+            "url": "https://github.com/ravachol/kew/releases/download/v4.4.6/kew-4.4.6-windows-x64.exe",
+            "hash": "16318af207131d1c9de69e2b8bd7a66585337476cb8b28e1a66f28d5cc350427"
         }
     },
     "innosetup": true,
