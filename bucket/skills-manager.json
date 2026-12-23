@@ -1,5 +1,5 @@
 {
-    "version": "1.47.0",
+    "version": "1.48.0",
     "description": "Manage, sync, and organize AI agent skills across coding tools.",
     "homepage": "https://github.com/xingkongliang/skills-manager",
     "license": "MIT",
@@ -9,8 +9,8 @@
     },
     "architecture": {
         "64bit": {
-            "url": "https://github.com/xingkongliang/skills-manager/releases/download/v1.47.0/skills-manager_1.47.0_x64_en-US.msi",
-            "hash": "ed9e63ee76835ca2b4dd738407aa82e7c91f6c40a292b697278fb15e0b843023"
+            "url": "https://github.com/xingkongliang/skills-manager/releases/download/v1.48.0/skills-manager_1.48.0_x64_en-US.msi",
+            "hash": "d7725acf7fa46268c6f24b738c88dfa11eeaba9d0f9aee03bc7d48f27db2ed88"
         }
     },
     "extract_dir": "PFiles\\skills-manager",
