@@ -1,13 +1,13 @@
 {
-    "version": "0.1.3",
+    "version": "0.1.4",
     "description": "Native Windows 11 clipboard manager built with Rust and Slint.",
     "homepage": "https://github.com/rostikowb/sparkclip",
     "icon": "https://raw.githubusercontent.com/nonlog/scoop-www/master/icons/sparkclip.ico",
     "license": "MIT",
     "architecture": {
         "64bit": {
-            "url": "https://github.com/rostikowb/sparkclip/releases/download/v0.1.3/sparkclip-v0.1.3-windows-x64.zip",
-            "hash": "f88cce5d544f1f6ba23df917dd6b4bbf3a2cf05c48f6346024aa83c178b673c0"
+            "url": "https://github.com/rostikowb/sparkclip/releases/download/v0.1.4/sparkclip-v0.1.4-windows-x64.zip",
+            "hash": "8cc939238c21dda2efecf16d66dc7e57f2cd42db59849389b8cbd78866334317"
         }
     },
     "bin": "sparkclip.exe",
