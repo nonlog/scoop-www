@@ -1,11 +1,11 @@
 {
     "version": "1.2.0",
     "description": "Local-first search, resume, handoff, usage tracking, and session management for AI coding sessions.",
-    "homepage": "https://github.com/samzong/Recall",
+    "homepage": "https://github.com/recall-org/Recall",
     "license": "MIT",
     "architecture": {
         "64bit": {
-            "url": "https://github.com/samzong/Recall/releases/download/v1.2.0/recall-windows-x86_64.zip",
+            "url": "https://github.com/recall-org/Recall/releases/download/v1.2.0/recall-windows-x86_64.zip",
             "hash": "f74762ee58380f01c7bfff85c82a472d12696ae928fe251daec18cb56acf51f6"
         }
     },
@@ -13,17 +13,17 @@
         "recall.exe"
     ],
     "checkver": {
-        "github": "https://github.com/samzong/Recall"
+        "github": "https://github.com/recall-org/Recall"
     },
     "autoupdate": {
         "architecture": {
             "64bit": {
-                "url": "https://github.com/samzong/Recall/releases/download/v$version/recall-windows-x86_64.zip"
+                "url": "https://github.com/recall-org/Recall/releases/download/v$version/recall-windows-x86_64.zip"
             }
         }
     },
     "notes": [
-        "Tracks official samzong/Recall releases (with built-in Kitty/Sixel agent icons for all 44 sources).",
+        "Tracks official recall-org/Recall releases (with built-in Kitty/Sixel agent icons for all 44 sources).",
         "Install official extensions with: recall extension install delete / recall extension install r2"
     ]
 }
