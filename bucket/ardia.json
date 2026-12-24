@@ -1,17 +1,17 @@
 {
-    "version": "0.2.52",
+    "version": "0.2.53",
     "description": "Free, open-source Chromium browser with Arc's sidebar, Dia's polish, uBlock Origin, and a CLI for your own agents.",
     "homepage": "https://ardia.dev",
     "icon": "https://raw.githubusercontent.com/nonlog/scoop-www/master/icons/ardia.ico",
     "license": "GPL-3.0-only",
     "architecture": {
         "64bit": {
-            "url": "https://github.com/ardia-browser/ardia/releases/download/v0.2.52/Ardia-0.2.52-windows-x64-setup.exe",
-            "hash": "10e39aff5b8e2c958050e5c8e152e315780adaae6b9bf2975e6ce5d7f1e47111"
+            "url": "https://github.com/ardia-browser/ardia/releases/download/v0.2.53/Ardia-0.2.53-windows-x64-setup.exe",
+            "hash": "c6699966f2c8c6360f32b189d180a00ef461797206942d556ab397b789d0c7da"
         },
         "arm64": {
-            "url": "https://github.com/ardia-browser/ardia/releases/download/v0.2.52/Ardia-0.2.52-windows-arm64-setup.exe",
-            "hash": "f5b87eb71f197609495f2829d1f531310c060f8d69021bc2a383445fd7a97cc0"
+            "url": "https://github.com/ardia-browser/ardia/releases/download/v0.2.53/Ardia-0.2.53-windows-arm64-setup.exe",
+            "hash": "8e30171a980f4853c616040ba013378f3b8b8bf6438e7cdb02ac0c65407b9e19"
         }
     },
     "pre_install": "Expand-InnoArchive -Path \"$dir\\$fname\" -DestinationPath $dir -Removal",
