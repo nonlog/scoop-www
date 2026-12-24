@@ -1,17 +1,17 @@
 {
-    "version": "1.5.0",
+    "version": "1.5.1",
     "description": "Next-generation Markdown editor with an AI writing assistant.",
     "homepage": "https://github.com/CatVinci-Studio/Textus",
     "icon": "https://raw.githubusercontent.com/nonlog/scoop-www/master/icons/textus.ico",
     "license": "MIT",
     "architecture": {
         "64bit": {
-            "url": "https://github.com/CatVinci-Studio/Textus/releases/download/v1.5.0/Textus_1.5.0_x64-setup.exe#/dl.7z",
-            "hash": "6ee8fcf4aad17692c79089b915d5daf788fb1286c1dad5ee9bb7318be428328f"
+            "url": "https://github.com/CatVinci-Studio/Textus/releases/download/v1.5.1/Textus_1.5.1_x64-setup.exe#/dl.7z",
+            "hash": "855aa333c45275e69d64028437f8464475af262e01cc14a3d807b912b4200223"
         },
         "arm64": {
-            "url": "https://github.com/CatVinci-Studio/Textus/releases/download/v1.5.0/Textus_1.5.0_arm64-setup.exe#/dl.7z",
-            "hash": "ecc0753c847f4f54757674fb39ae4e3bce542a467e5253fa1157ce3f958c814d"
+            "url": "https://github.com/CatVinci-Studio/Textus/releases/download/v1.5.1/Textus_1.5.1_arm64-setup.exe#/dl.7z",
+            "hash": "d8a2c9d5dc15376c5758ce7161d9b9e18de5dce3e2797e32883c46627588c205"
         }
     },
     "pre_install": [
