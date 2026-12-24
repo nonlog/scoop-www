@@ -1,17 +1,15 @@
 {
-    "version": "1.2.0",
+    "version": "1.3.0",
     "description": "Local-first search, resume, handoff, usage tracking, and session management for AI coding sessions.",
     "homepage": "https://github.com/recall-org/Recall",
     "license": "MIT",
     "architecture": {
         "64bit": {
-            "url": "https://github.com/recall-org/Recall/releases/download/v1.2.0/recall-windows-x86_64.zip",
-            "hash": "f74762ee58380f01c7bfff85c82a472d12696ae928fe251daec18cb56acf51f6"
+            "url": "https://github.com/recall-org/Recall/releases/download/v1.3.0/recall-windows-x86_64.zip",
+            "hash": "2f3a332c53537bc61e439d5d30c4ae9e9b7ee7b9b1457452d6a3c7a687ee6ee0"
         }
     },
-    "bin": [
-        "recall.exe"
-    ],
+    "bin": "recall.exe",
     "checkver": {
         "github": "https://github.com/recall-org/Recall"
     },
