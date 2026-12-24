@@ -1,0 +1,38 @@
+{
+    "version": "0.11.1",
+    "description": "Local-first native Rust ebook reader built around Focus Mode.",
+    "homepage": "https://github.com/TortoTech/torto",
+    "license": "AGPL-3.0-only",
+    "architecture": {
+        "64bit": {
+            "url": "https://github.com/TortoTech/torto/releases/download/v0.11.1/Torto-0.11.1-windows-x86_64-portable.zip",
+            "hash": "03047bffdadd01cdc8c097ab0a98ae681d74c922ed9915cc8cd5aa63b037aad1"
+        }
+    },
+    "bin": "torto.exe",
+    "shortcuts": [
+        [
+            "torto.exe",
+            "Torto"
+        ]
+    ],
+    "persist": "Data",
+    "checkver": {
+        "url": "https://github.com/TortoTech/torto/releases/latest",
+        "regex": "/releases/tag/v([\\d.]+)"
+    },
+    "autoupdate": {
+        "architecture": {
+            "64bit": {
+                "url": "https://github.com/TortoTech/torto/releases/download/v$version/Torto-$version-windows-x86_64-portable.zip",
+                "hash": {
+                    "url": "$url.sha256"
+                }
+            }
+        }
+    },
+    "notes": [
+        "Torto portable stores books, settings, and credentials in Scoop's persistent Data directory.",
+        "Update through Scoop ('scoop update www/torto') rather than the built-in updater."
+    ]
+}
