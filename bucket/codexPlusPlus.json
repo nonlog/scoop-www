@@ -1,13 +1,13 @@
 {
-    "version": "2.9.19",
+    "version": "2.9.20",
     "description": "Enhancement tool for the Codex desktop app.",
     "homepage": "https://github.com/BigPizzaV3/CodexPlusPlus",
     "icon": "https://raw.githubusercontent.com/nonlog/scoop-www/master/icons/codexPlusPlus.ico",
     "license": "Unlicense",
     "architecture": {
         "64bit": {
-            "url": "https://github.com/BigPizzaV3/CodexPlusPlus/releases/download/v2.9.19/CodexPlusPlus-2.9.19-windows-x64-setup.exe#/dl.7z",
-            "hash": "82f7f74e31431d0c97e4c1037b6d0055ba00bb711952b4ee1ef2ca0e44a751c2"
+            "url": "https://github.com/BigPizzaV3/CodexPlusPlus/releases/download/v2.9.20/CodexPlusPlus-2.9.20-windows-x64-setup.exe#/dl.7z",
+            "hash": "c610971349be8dbca77bcf555e929ddecbe1eb3c4f8000e01ba8bf5e4008ce83"
         }
     },
     "pre_install": "Remove-Item \"$dir\\`$PLUGINSDIR\" -Force -Recurse -ErrorAction SilentlyContinue",
