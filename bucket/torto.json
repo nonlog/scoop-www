@@ -1,12 +1,12 @@
 {
-    "version": "0.11.1",
+    "version": "0.12.0",
     "description": "Local-first native Rust ebook reader built around Focus Mode.",
     "homepage": "https://github.com/TortoTech/torto",
     "license": "AGPL-3.0-only",
     "architecture": {
         "64bit": {
-            "url": "https://github.com/TortoTech/torto/releases/download/v0.11.1/Torto-0.11.1-windows-x86_64-portable.zip",
-            "hash": "03047bffdadd01cdc8c097ab0a98ae681d74c922ed9915cc8cd5aa63b037aad1"
+            "url": "https://github.com/TortoTech/torto/releases/download/v0.12.0/Torto-0.12.0-windows-x86_64-portable.zip",
+            "hash": "f5a16562244b4f0af911fffdf26f3af251ee7e50d0d209d8a1850b29d73eb426"
         }
     },
     "bin": "torto.exe",
