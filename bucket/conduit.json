@@ -10,7 +10,7 @@
             "hash": "25f8420ee60746da9d15fd2ed571372c4bd914147663131d997fef3128267435"
         }
     },
-    "bin": "conduit-rune.exe",
+    "bin": "conduit-desktop.exe",
     "persist": "data",
     "post_install": "& \"$dir\\tools\\install-windows.ps1\" -SourceDir \"$dir\" -InstallDir \"$dir\"",
     "pre_uninstall": "if ($cmd -eq 'uninstall') { & \"$dir\\tools\\uninstall-windows.ps1\" }",
@@ -26,7 +26,7 @@
         }
     },
     "notes": [
-        "Rune is the native Windows desktop; the Share Target is a separate Rust host with a signed MSIX identity package.",
+        "Conduit Desktop (conduit-desktop.exe) is the native Direct2D Windows desktop; the Share Target is a separate Rust host with a signed MSIX identity package.",
         "Scoop persists pairing identity, history, Relay and tray settings under persist/conduit/data across updates.",
         "The installer preserves existing Start-at-sign-in and Explorer Send with Conduit choices when migrating or updating."
     ]
