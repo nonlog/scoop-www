@@ -1,12 +1,12 @@
 {
-    "version": "4.2.0",
+    "version": "4.3.0",
     "description": "Cross-platform lightweight desktop live streaming client for Douyin, Bilibili, Douyu, and Huya.",
     "homepage": "https://github.com/chen-zeong/DTV",
     "license": "MIT",
     "architecture": {
         "64bit": {
-            "url": "https://github.com/chen-zeong/DTV/releases/download/v4.2.0/DTV-4.2.0-amd64.msi",
-            "hash": "d8768a0f3abd92e4fdcb0ed1d210a255cb581cce25ef816d4418ca119a075799"
+            "url": "https://github.com/chen-zeong/DTV/releases/download/v4.3.0/DTV-4.3.0-amd64.msi",
+            "hash": "f9f5118bcfb4118ef3f232fcf1e5c7ec14bd1383fd1f30f2ca8a2647ecbc7dea"
         }
     },
     "extract_dir": "Programs\\DTV",
