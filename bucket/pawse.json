@@ -1,13 +1,13 @@
 {
-    "version": "0.10.1",
+    "version": "0.10.2",
     "description": "Fast native local music player with bit-perfect/exclusive output and a customizable GPUI interface.",
     "homepage": "https://github.com/popovpsk/pawse",
     "icon": "https://raw.githubusercontent.com/nonlog/scoop-www/master/icons/pawse.ico",
     "license": "MIT",
     "architecture": {
         "64bit": {
-            "url": "https://github.com/popovpsk/pawse/releases/download/v0.10.1/pawse_0.10.1_x64-setup.exe#/dl.7z",
-            "hash": "e01d56c1ebd687982e9dfe60eb38d283d1c1e6bc9efc2dc7a2899cb4833e9dc9"
+            "url": "https://github.com/popovpsk/pawse/releases/download/v0.10.2/pawse_0.10.2_x64-setup.exe#/dl.7z",
+            "hash": "5ea17f0ac6c9482da1229190ccddc8fe62c17c66e414d936d9ba7a685be4e126"
         }
     },
     "pre_install": [
