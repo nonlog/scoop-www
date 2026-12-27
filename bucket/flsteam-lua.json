@@ -1,12 +1,12 @@
 {
-    "version": "0.1.45",
+    "version": "0.1.46",
     "description": "A Windows desktop companion for organizing game libraries, saves, achievements, and tools.",
     "homepage": "https://github.com/loydgik001/FlSteamLua",
     "license": "GPL-3.0",
     "architecture": {
         "64bit": {
-            "url": "https://github.com/loydgik001/FlSteamLua/releases/download/v0.1.45/FlSteamLua-0.1.45-windows-x64.zip",
-            "hash": "7e58ebb055da6a8b9327ba445c99e12eab1e144493b4e7d39f4df5b02770ec47"
+            "url": "https://github.com/loydgik001/FlSteamLua/releases/download/v0.1.46/FlSteamLua-0.1.46-windows-x64.zip",
+            "hash": "1773c564139c66d37676d108ec61c095b2d3e3833e4b52126118b91edf848a50"
         }
     },
     "shortcuts": [
