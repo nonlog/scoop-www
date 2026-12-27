@@ -1,0 +1,53 @@
+{
+    "version": "0.7.6",
+    "description": "Native Rust + Slint desktop client for mihomo that frees UI memory on window close.",
+    "homepage": "https://github.com/Fu021/Clash-of-Rust",
+    "license": "GPL-3.0-only",
+    "architecture": {
+        "64bit": {
+            "url": "https://github.com/Fu021/Clash-of-Rust/releases/download/v0.7.6/Clash-of-Rust-0.7.6-windows-x64-setup.exe#/dl.7z",
+            "hash": "a25fdfb9f6130aeb35befd136297681a0b8f8404ad2e1b17a9b74fe0e71ce4e7"
+        },
+        "arm64": {
+            "url": "https://github.com/Fu021/Clash-of-Rust/releases/download/v0.7.6/Clash-of-Rust-0.7.6-windows-arm64-setup.exe#/dl.7z",
+            "hash": "66c3e66eaa4cc84da2469dcb252de62be05d5892c0448244404aa11fa6112b5c"
+        }
+    },
+    "post_install": [
+        "Remove-Item \"$dir\\`$PLUGINSDIR\", \"$dir\\Uninstall*.exe\" -Force -Recurse -ErrorAction SilentlyContinue"
+    ],
+    "bin": [
+        "clash-of-rust.exe",
+        "cor.exe"
+    ],
+    "shortcuts": [
+        [
+            "clash-of-rust.exe",
+            "Clash of Rust"
+        ]
+    ],
+    "checkver": {
+        "url": "https://github.com/Fu021/Clash-of-Rust/releases/latest",
+        "regex": "/releases/tag/v([\\d.]+)"
+    },
+    "autoupdate": {
+        "architecture": {
+            "64bit": {
+                "url": "https://github.com/Fu021/Clash-of-Rust/releases/download/v$version/Clash-of-Rust-$version-windows-x64-setup.exe#/dl.7z",
+                "hash": {
+                    "url": "https://github.com/Fu021/Clash-of-Rust/releases/download/v$version/Clash-of-Rust-$version-windows-x64-setup.exe.sha256"
+                }
+            },
+            "arm64": {
+                "url": "https://github.com/Fu021/Clash-of-Rust/releases/download/v$version/Clash-of-Rust-$version-windows-arm64-setup.exe#/dl.7z",
+                "hash": {
+                    "url": "https://github.com/Fu021/Clash-of-Rust/releases/download/v$version/Clash-of-Rust-$version-windows-arm64-setup.exe.sha256"
+                }
+            }
+        }
+    },
+    "notes": [
+        "Includes GUI launcher (clash-of-rust), Slint UI (clash-desktop-ui), and CLI/TUI (cor).",
+        "Update via 'scoop update www/clash-of-rust'."
+    ]
+}

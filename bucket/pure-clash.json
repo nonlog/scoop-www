@@ -1,0 +1,40 @@
+{
+    "version": "0.3.4",
+    "description": "Lightweight native Mihomo desktop client built with Rust and Zed GPUI.",
+    "homepage": "https://github.com/prime-zt/pure-clash",
+    "license": "GPL-3.0-only",
+    "architecture": {
+        "64bit": {
+            "url": "https://github.com/prime-zt/pure-clash/releases/download/v0.3.4/pure-clash-0.3.4-windows-x64-portable.zip",
+            "hash": "8be02e76754ad169867ae435d1fb6c92a563e9b2380f308d48cc0c1c0c5e986d"
+        }
+    },
+    "extract_dir": "pure-clash",
+    "bin": "pure-clash.exe",
+    "shortcuts": [
+        [
+            "pure-clash.exe",
+            "Pure Clash"
+        ]
+    ],
+    "persist": [
+        "config",
+        "data",
+        "log"
+    ],
+    "checkver": {
+        "url": "https://github.com/prime-zt/pure-clash/releases/latest",
+        "regex": "/releases/tag/v([\\d.]+)"
+    },
+    "autoupdate": {
+        "architecture": {
+            "64bit": {
+                "url": "https://github.com/prime-zt/pure-clash/releases/download/v$version/pure-clash-$version-windows-x64-portable.zip"
+            }
+        }
+    },
+    "notes": [
+        "Pure Clash portable stores config, data, and logs in Scoop's persistent directories.",
+        "Update via 'scoop update www/pure-clash'."
+    ]
+}
