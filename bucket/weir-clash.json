@@ -1,0 +1,39 @@
+{
+    "version": "0.3.4-dev.1",
+    "description": "Native Windows desktop client for mihomo built with Rust and GPUI.",
+    "homepage": "https://github.com/weir9943/weir-clash",
+    "license": "GPL-3.0-only",
+    "architecture": {
+        "64bit": {
+            "url": "https://github.com/weir9943/weir-clash/releases/download/v0.3.4-dev.1/Weir-zh-portable.zip",
+            "hash": "cc00839e55c5b27f39d3fbd6f2bc8a3219ca4a700fa2ac454c83ab14073d6f4e"
+        }
+    },
+    "bin": "bin\\weir.exe",
+    "shortcuts": [
+        [
+            "Weir.exe",
+            "Weir"
+        ]
+    ],
+    "persist": "runtime",
+    "checkver": {
+        "url": "https://github.com/weir9943/weir-clash/releases/latest",
+        "regex": "/releases/tag/v([\\w.-]+)"
+    },
+    "autoupdate": {
+        "architecture": {
+            "64bit": {
+                "url": "https://github.com/weir9943/weir-clash/releases/download/v$version/Weir-zh-portable.zip",
+                "hash": {
+                    "url": "https://github.com/weir9943/weir-clash/releases/download/v$version/SHA256SUMS.txt",
+                    "regex": "$sha256\\s+Weir-zh-portable\\.zip"
+                }
+            }
+        }
+    },
+    "notes": [
+        "Weir portable keeps user profiles, settings, and overrides in Scoop's persistent runtime directory.",
+        "Default local mixed port is 17890 (does not conflict with Clash Party on 7890); update via 'scoop update www/weir-clash'."
+    ]
+}
