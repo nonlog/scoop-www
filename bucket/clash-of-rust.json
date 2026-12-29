@@ -1,21 +1,19 @@
 {
-    "version": "0.7.6",
+    "version": "0.7.7",
     "description": "Native Rust + Slint desktop client for mihomo that frees UI memory on window close.",
     "homepage": "https://github.com/Fu021/Clash-of-Rust",
     "license": "GPL-3.0-only",
     "architecture": {
         "64bit": {
-            "url": "https://github.com/Fu021/Clash-of-Rust/releases/download/v0.7.6/Clash-of-Rust-0.7.6-windows-x64-setup.exe#/dl.7z",
-            "hash": "a25fdfb9f6130aeb35befd136297681a0b8f8404ad2e1b17a9b74fe0e71ce4e7"
+            "url": "https://github.com/Fu021/Clash-of-Rust/releases/download/v0.7.7/Clash-of-Rust-0.7.7-windows-x64-setup.exe#/dl.7z",
+            "hash": "a81a724d60fefe9cf9b1e8a4ada1a2e294ca873514635cef7aab3fbd923038bb"
         },
         "arm64": {
-            "url": "https://github.com/Fu021/Clash-of-Rust/releases/download/v0.7.6/Clash-of-Rust-0.7.6-windows-arm64-setup.exe#/dl.7z",
-            "hash": "66c3e66eaa4cc84da2469dcb252de62be05d5892c0448244404aa11fa6112b5c"
+            "url": "https://github.com/Fu021/Clash-of-Rust/releases/download/v0.7.7/Clash-of-Rust-0.7.7-windows-arm64-setup.exe#/dl.7z",
+            "hash": "b156f2db17a2885777282bf4bfb5c4c23e568dccd0bcb78fb8e0dc3039815b15"
         }
     },
-    "post_install": [
-        "Remove-Item \"$dir\\`$PLUGINSDIR\", \"$dir\\Uninstall*.exe\" -Force -Recurse -ErrorAction SilentlyContinue"
-    ],
+    "post_install": "Remove-Item \"$dir\\`$PLUGINSDIR\", \"$dir\\Uninstall*.exe\" -Force -Recurse -ErrorAction SilentlyContinue",
     "bin": [
         "clash-of-rust.exe",
         "cor.exe"
