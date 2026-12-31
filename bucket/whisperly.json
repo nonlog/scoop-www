@@ -1,0 +1,54 @@
+{
+  "version": "0.1.1",
+  "description": "Pure-Rust native Windows 11 voice dictation & inline AI text assistant.",
+  "homepage": "https://github.com/nonlog/whisperly",
+  "icon": "https://raw.githubusercontent.com/nonlog/scoop-www/master/icons/whisperly.ico",
+  "license": "MIT",
+  "architecture": {
+    "64bit": {
+      "url": "https://github.com/nonlog/scoop-www/releases/download/whisperly-0.1.1/whisperly-0.1.1-windows-x64.zip",
+      "hash": "284fd1829bb0939f95c019374e8d118ad0d9be6e426098c9e6938bd06681f3ec"
+    }
+  },
+  "bin": [
+    "whisperly.exe",
+    "whisperly-settings.exe"
+  ],
+  "shortcuts": [
+    [
+      "whisperly-settings.exe",
+      "Whisperly"
+    ]
+  ],
+  "persist": "data",
+  "pre_install": [
+    "Get-Process -Name 'whisperly','whisperly-settings' -ErrorAction SilentlyContinue | Stop-Process -Force",
+    "Start-Sleep -Milliseconds 400"
+  ],
+  "post_install": [
+    "$curExe = Join-Path (Split-Path -Parent $dir) \"current\\whisperly.exe\"",
+    "if (!(Test-Path $curExe)) { $curExe = Join-Path $dir \"whisperly.exe\" }",
+    "schtasks.exe /Create /F /TN \"Whisperly\" /SC ONLOGON /RL LIMITED /TR \"`\"$curExe`\"\" | Out-Null",
+    "schtasks.exe /Run /TN \"Whisperly\" | Out-Null"
+  ],
+  "pre_uninstall": [
+    "Get-Process -Name 'whisperly','whisperly-settings' -ErrorAction SilentlyContinue | Stop-Process -Force",
+    "Start-Sleep -Milliseconds 400",
+    "if ($cmd -eq 'uninstall') { schtasks.exe /Delete /F /TN 'Whisperly' 2>$null | Out-Null }"
+  ],
+  "checkver": {
+    "url": "https://github.com/nonlog/scoop-www/releases",
+    "regex": "/releases/tag/whisperly-([\\d.]+)"
+  },
+  "autoupdate": {
+    "architecture": {
+      "64bit": {
+        "url": "https://github.com/nonlog/scoop-www/releases/download/whisperly-$version/whisperly-$version-windows-x64.zip"
+      }
+    }
+  },
+  "notes": [
+    "Whisperly stores config.json, history, FX cache, and WebView2 profile under Scoop persist/whisperly/data.",
+    "Open 'Whisperly' from Start Menu (or run whisperly-settings) to configure hotkeys, vocabulary, and models."
+  ]
+}
