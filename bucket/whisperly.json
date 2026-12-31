@@ -1,55 +1,55 @@
 {
-    "version": "0.1.2",
-    "description": "Pure-Rust native Windows 11 voice dictation & inline AI text assistant.",
-    "homepage": "https://github.com/nonlog/whisperly",
-    "icon": "https://raw.githubusercontent.com/nonlog/scoop-www/master/icons/whisperly.ico",
-    "license": "MIT",
-    "architecture": {
-        "64bit": {
-            "url": "https://github.com/nonlog/scoop-www/releases/download/whisperly-0.1.2/whisperly-0.1.2-windows-x64.zip",
-            "hash": "36f8df4f0dfc42a8e93e13d9296144f62a7ec6e5da5748b3ff36ae892af98b7b"
-        }
-    },
-    "bin": [
-        "whisperly.exe",
-        "whisperly-settings.exe"
-    ],
-    "shortcuts": [
-        [
-            "whisperly-settings.exe",
-            "Whisperly"
-        ]
-    ],
-    "persist": "data",
-    "pre_install": [
-        "Get-Process -Name 'whisperly','whisperly-settings' -ErrorAction SilentlyContinue | Stop-Process -Force",
-        "Start-Sleep -Milliseconds 400"
-    ],
-    "post_install": [
-        "$curExe = Join-Path (Split-Path -Parent $dir) \"current\\whisperly.exe\"",
-        "if (!(Test-Path $curExe)) { $curExe = Join-Path $dir \"whisperly.exe\" }",
-        "Set-ItemProperty -Path \"HKCU:\\Software\\Microsoft\\Windows\\CurrentVersion\\Run\" -Name \"Whisperly\" -Value \"`\"$curExe`\"\"",
-        "schtasks.exe /Delete /F /TN \"Whisperly\" 2>$null | Out-Null",
-        "Start-Process -FilePath $curExe -WindowStyle Hidden"
-    ],
-    "pre_uninstall": [
-        "Get-Process -Name 'whisperly','whisperly-settings' -ErrorAction SilentlyContinue | Stop-Process -Force",
-        "Start-Sleep -Milliseconds 400",
-        "if ($cmd -eq \"uninstall\") { Remove-ItemProperty -Path \"HKCU:\\Software\\Microsoft\\Windows\\CurrentVersion\\Run\" -Name \"Whisperly\" -ErrorAction SilentlyContinue; schtasks.exe /Delete /F /TN \"Whisperly\" 2>$null | Out-Null }"
-    ],
-    "checkver": {
-        "url": "https://github.com/nonlog/scoop-www/releases",
-        "regex": "/releases/tag/whisperly-([\\d.]+)"
-    },
-    "autoupdate": {
-        "architecture": {
-            "64bit": {
-                "url": "https://github.com/nonlog/scoop-www/releases/download/whisperly-$version/whisperly-$version-windows-x64.zip"
-            }
-        }
-    },
-    "notes": [
-        "Whisperly stores config.json, history, FX cache, and WebView2 profile under Scoop persist/whisperly/data.",
-        "Open 'Whisperly' from Start Menu (or run whisperly-settings) to configure hotkeys, vocabulary, and models."
+  "version": "0.1.3",
+  "description": "Pure-Rust native Windows 11 voice dictation & inline AI text assistant.",
+  "homepage": "https://github.com/nonlog/whisperly",
+  "icon": "https://raw.githubusercontent.com/nonlog/scoop-www/master/icons/whisperly.ico",
+  "license": "MIT",
+  "architecture": {
+    "64bit": {
+      "url": "https://github.com/nonlog/scoop-www/releases/download/whisperly-0.1.3/whisperly-0.1.3-windows-x64.zip",
+      "hash": "14583ef3fdb9167e87f8e97ff96d35b813ccf16d733a5b3ce7e1af1b768b9c77"
+    }
+  },
+  "bin": [
+    "whisperly.exe",
+    "whisperly-settings.exe"
+  ],
+  "shortcuts": [
+    [
+      "whisperly-settings.exe",
+      "Whisperly"
     ]
+  ],
+  "persist": "data",
+  "pre_install": [
+    "Get-Process -Name 'whisperly','whisperly-settings' -ErrorAction SilentlyContinue | Stop-Process -Force",
+    "Start-Sleep -Milliseconds 400"
+  ],
+  "post_install": [
+    "$curExe = Join-Path (Split-Path -Parent $dir) \"current\\whisperly.exe\"",
+    "if (!(Test-Path $curExe)) { $curExe = Join-Path $dir \"whisperly.exe\" }",
+    "Set-ItemProperty -Path \"HKCU:\\Software\\Microsoft\\Windows\\CurrentVersion\\Run\" -Name \"Whisperly\" -Value \"`\"$curExe`\"\"",
+    "schtasks.exe /Delete /F /TN \"Whisperly\" 2>$null | Out-Null",
+    "Start-Process -FilePath $curExe -WindowStyle Hidden"
+  ],
+  "pre_uninstall": [
+    "Get-Process -Name 'whisperly','whisperly-settings' -ErrorAction SilentlyContinue | Stop-Process -Force",
+    "Start-Sleep -Milliseconds 400",
+    "if ($cmd -eq \"uninstall\") { Remove-ItemProperty -Path \"HKCU:\\Software\\Microsoft\\Windows\\CurrentVersion\\Run\" -Name \"Whisperly\" -ErrorAction SilentlyContinue; schtasks.exe /Delete /F /TN \"Whisperly\" 2>$null | Out-Null }"
+  ],
+  "checkver": {
+    "url": "https://github.com/nonlog/scoop-www/releases",
+    "regex": "/releases/tag/whisperly-([\\d.]+)"
+  },
+  "autoupdate": {
+    "architecture": {
+      "64bit": {
+        "url": "https://github.com/nonlog/scoop-www/releases/download/whisperly-$version/whisperly-$version-windows-x64.zip"
+      }
+    }
+  },
+  "notes": [
+    "Whisperly stores config.json, history, FX cache, and WebView2 profile under Scoop persist/whisperly/data.",
+    "Open 'Whisperly' from Start Menu (or run whisperly-settings) to configure hotkeys, vocabulary, and models."
+  ]
 }
