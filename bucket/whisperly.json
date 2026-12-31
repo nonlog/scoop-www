@@ -1,13 +1,13 @@
 {
-  "version": "0.1.1",
+  "version": "0.1.2",
   "description": "Pure-Rust native Windows 11 voice dictation & inline AI text assistant.",
   "homepage": "https://github.com/nonlog/whisperly",
   "icon": "https://raw.githubusercontent.com/nonlog/scoop-www/master/icons/whisperly.ico",
   "license": "MIT",
   "architecture": {
     "64bit": {
-      "url": "https://github.com/nonlog/scoop-www/releases/download/whisperly-0.1.1/whisperly-0.1.1-windows-x64.zip",
-      "hash": "284fd1829bb0939f95c019374e8d118ad0d9be6e426098c9e6938bd06681f3ec"
+      "url": "https://github.com/nonlog/scoop-www/releases/download/whisperly-0.1.2/whisperly-0.1.2-windows-x64.zip",
+      "hash": "36f8df4f0dfc42a8e93e13d9296144f62a7ec6e5da5748b3ff36ae892af98b7b"
     }
   },
   "bin": [
@@ -28,13 +28,14 @@
   "post_install": [
     "$curExe = Join-Path (Split-Path -Parent $dir) \"current\\whisperly.exe\"",
     "if (!(Test-Path $curExe)) { $curExe = Join-Path $dir \"whisperly.exe\" }",
-    "schtasks.exe /Create /F /TN \"Whisperly\" /SC ONLOGON /RL LIMITED /TR \"`\"$curExe`\"\" | Out-Null",
-    "schtasks.exe /Run /TN \"Whisperly\" | Out-Null"
+    "Set-ItemProperty -Path \"HKCU:\\Software\\Microsoft\\Windows\\CurrentVersion\\Run\" -Name \"Whisperly\" -Value \"`\"$curExe`\"\"",
+    "schtasks.exe /Delete /F /TN \"Whisperly\" 2>$null | Out-Null",
+    "Start-Process -FilePath $curExe -WindowStyle Hidden"
   ],
   "pre_uninstall": [
     "Get-Process -Name 'whisperly','whisperly-settings' -ErrorAction SilentlyContinue | Stop-Process -Force",
     "Start-Sleep -Milliseconds 400",
-    "if ($cmd -eq 'uninstall') { schtasks.exe /Delete /F /TN 'Whisperly' 2>$null | Out-Null }"
+    "if ($cmd -eq \"uninstall\") { Remove-ItemProperty -Path \"HKCU:\\Software\\Microsoft\\Windows\\CurrentVersion\\Run\" -Name \"Whisperly\" -ErrorAction SilentlyContinue; schtasks.exe /Delete /F /TN \"Whisperly\" 2>$null | Out-Null }"
   ],
   "checkver": {
     "url": "https://github.com/nonlog/scoop-www/releases",
