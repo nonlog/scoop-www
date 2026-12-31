@@ -26,7 +26,7 @@
     "autoupdate": {
         "architecture": {
             "64bit": {
-                "url": "https://github.com/nonlog/gemini-workspace/releases/download/v2026.12.31.0455/gemini-workspace-win-x64.zip",
+                "url": "https://github.com/nonlog/gemini-workspace/releases/download/v$version/gemini-workspace-win-x64.zip",
                 "hash": {
                     "url": "$baseurl/SHA256SUMS.txt"
                 }
