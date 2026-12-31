@@ -1,13 +1,13 @@
 {
-    "version": "2026.12.08.1808",
+    "version": "2026.12.31.0455",
     "description": "Give Google Gemini Web native Antigravity-style local coding tools over MCP (Windows patched prebuilt release).",
     "homepage": "https://github.com/nonlog/gemini-workspace",
     "license": "MIT",
     "depends": "nodejs-lts",
     "architecture": {
         "64bit": {
-            "url": "https://github.com/nonlog/gemini-workspace/releases/download/v2026.12.08.1808/gemini-workspace-win-x64.zip",
-            "hash": "09f4d8b652f64ed14f802f507c8c918b31a0ae4e86b4634f614f590281e87075"
+            "url": "https://github.com/nonlog/gemini-workspace/releases/download/v2026.12.31.0455/gemini-workspace-win-x64.zip",
+            "hash": "1dd03080786081470df05cfafaf1f42d95cc05b258d4370ea62c3d5c9484ba7b"
         }
     },
     "bin": "gemini-workspace.cmd",
@@ -26,7 +26,7 @@
     "autoupdate": {
         "architecture": {
             "64bit": {
-                "url": "https://github.com/nonlog/gemini-workspace/releases/download/v$version/gemini-workspace-win-x64.zip",
+                "url": "https://github.com/nonlog/gemini-workspace/releases/download/v2026.12.31.0455/gemini-workspace-win-x64.zip",
                 "hash": {
                     "url": "$baseurl/SHA256SUMS.txt"
                 }
