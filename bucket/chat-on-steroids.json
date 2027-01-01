@@ -1,16 +1,16 @@
 {
-    "version": "2.1.61",
+    "version": "2.1.62",
     "description": "Local Windows coding and computer-use bridge for ChatGPT over MCP.",
     "homepage": "https://github.com/totec448-spec/chat-on-steroids",
     "license": "MIT",
     "architecture": {
         "64bit": {
-            "url": "https://github.com/totec448-spec/chat-on-steroids/releases/download/v2.1.61/Chat-On-Steroids-Setup-x64.exe#/dl.7z",
-            "hash": "ddcbe3525a36b57ed6ee35cd99f9403c383137570af4442052a33eb617125a93"
+            "url": "https://github.com/totec448-spec/chat-on-steroids/releases/download/v2.1.62/Chat-On-Steroids-Setup-x64.exe#/dl.7z",
+            "hash": "26a0a70d3ad59f187cff1a0ced691c73cc69387c99d323b4b9d94f354335491a"
         },
         "arm64": {
-            "url": "https://github.com/totec448-spec/chat-on-steroids/releases/download/v2.1.61/Chat-On-Steroids-Setup-arm64.exe#/dl.7z",
-            "hash": "14c4050e209ba3fccfc3b888a5016503bc5ba8be8a9845a0346571340453ff86"
+            "url": "https://github.com/totec448-spec/chat-on-steroids/releases/download/v2.1.62/Chat-On-Steroids-Setup-arm64.exe#/dl.7z",
+            "hash": "276f807e25f464ee022e3cfac5d481576b9ac645a5beda78c099a2199af06e90"
         }
     },
     "pre_install": [
