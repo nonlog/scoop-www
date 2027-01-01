@@ -1,13 +1,13 @@
 {
-  "version": "0.1.4",
+  "version": "0.1.5",
   "description": "Pure-Rust native Windows 11 voice dictation & inline AI text assistant.",
   "homepage": "https://github.com/nonlog/whisperly",
   "icon": "https://raw.githubusercontent.com/nonlog/scoop-www/master/icons/whisperly.ico",
   "license": "MIT",
   "architecture": {
     "64bit": {
-      "url": "https://github.com/nonlog/scoop-www/releases/download/whisperly-0.1.4/whisperly-0.1.4-windows-x64.zip",
-      "hash": "ac8077cad6a2b6564065030855b4d87003f8378efbdb1ea0908f40f8109b5e0e"
+      "url": "https://github.com/nonlog/scoop-www/releases/download/whisperly-0.1.5/whisperly-0.1.5-windows-x64.zip",
+      "hash": "998e0a7d8ba3f0d99860af104d83a782744c6d426f9bc396a180698a8f0f536d"
     }
   },
   "bin": [
