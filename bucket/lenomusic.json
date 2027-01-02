@@ -1,0 +1,29 @@
+{
+    "version": "0.2.16",
+    "description": "Music downloader supporting lossless FLAC from Kuwo, Kugou, QQ Music, and more.",
+    "homepage": "https://github.com/cheng8214/LenoMusic",
+    "license": "Apache-2.0",
+    "architecture": {
+        "64bit": {
+            "url": "https://github.com/cheng8214/LenoMusic/releases/download/v0.2.16/LenoMusic.exe",
+            "hash": "e6a252f22bb4563c11f420d88d1e0bee5619242ae6054aa0e30536f8e41be57e"
+        }
+    },
+    "bin": "LenoMusic.exe",
+    "shortcuts": [
+        [
+            "LenoMusic.exe",
+            "LenoMusic"
+        ]
+    ],
+    "checkver": {
+        "github": "https://github.com/cheng8214/LenoMusic"
+    },
+    "autoupdate": {
+        "architecture": {
+            "64bit": {
+                "url": "https://github.com/cheng8214/LenoMusic/releases/download/v$version/LenoMusic.exe"
+            }
+        }
+    }
+}
