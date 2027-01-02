@@ -1,0 +1,42 @@
+{
+    "version": "0.2.0",
+    "description": "Native desktop proxy and network controller built with Rust, GPUI, and Mihomo.",
+    "homepage": "https://github.com/zzzgydi/verge",
+    "license": "GPL-3.0-or-later",
+    "architecture": {
+        "64bit": {
+            "url": "https://github.com/zzzgydi/verge/releases/download/v0.2.0/Verge-windows-x86_64.zip",
+            "hash": "2b77979339666716534654c9c38e9d7b03062cf7bee5401bdc6a9dce2b5c83c0"
+        }
+    },
+    "extract_dir": "Verge-windows-x86_64",
+    "bin": [
+        [
+            "verge-gpui.exe",
+            "verge"
+        ]
+    ],
+    "shortcuts": [
+        [
+            "verge-gpui.exe",
+            "Verge"
+        ]
+    ],
+    "checkver": {
+        "github": "https://github.com/zzzgydi/verge"
+    },
+    "autoupdate": {
+        "architecture": {
+            "64bit": {
+                "url": "https://github.com/zzzgydi/verge/releases/download/v$version/Verge-windows-x86_64.zip",
+                "hash": {
+                    "url": "$url.sha256"
+                }
+            }
+        }
+    },
+    "notes": [
+        "Verge (zzzgydi/verge) bundles Mihomo 1.19.36 in sidecar/verge-mihomo.exe.",
+        "Update via 'scoop update www/verge'."
+    ]
+}
